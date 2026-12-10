@@ -26,6 +26,14 @@
       ]
     },
     {
+      "title": "Paper",
+      "skills": [
+        "paper-research",
+        "paper-write",
+        "paper-review"
+      ]
+    },
+    {
       "title": "Common",
       "skills": [
         "commit",

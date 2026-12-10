@@ -46,11 +46,14 @@
 ## 🚀 快速开始
 
 ```bash
-# 交互式分组安装（选中 "Grimoire" 或 "Common" 组名按空格即可整组全选）
+# 交互式分组安装（选中 "Grimoire"、"Paper" 或 "Common" 组名按空格即可整组全选）
 pnpx skills@latest add wangjq4214/skills
 
 # 批量安装全部 Grimoire 技能
 pnpx skills@latest add wangjq4214/skills --skill "grimoire-*"
+
+# 批量安装全部 Paper 技能
+pnpx skills@latest add wangjq4214/skills --skill "paper-*"
 
 # 批量安装 Common 技能
 pnpx skills@latest add wangjq4214/skills --skill commit skill-forge
@@ -156,6 +159,9 @@ Grimoire Skills 分为两种调用方式：
 | 🧭 **[grimoire-map](./skills/grimoire-map/SKILL.md)** | 持久化代码库地图，并按源文件变化增量刷新 |
 | 🏗️ **[grimoire-improve](./skills/grimoire-improve/SKILL.md)** | 审查整体结构，实施已授权的职责与依赖改进 |
 | 🧹 **[grimoire-simplify](./skills/grimoire-simplify/SKILL.md)** | 保持行为，从单函数到全仓简化与减量 |
+| 🔬 **[paper-research](./skills/paper-research/SKILL.md)** | 提炼论文研究问题、设计方法与可证伪实验方案 |
+| ✍️ **[paper-write](./skills/paper-write/SKILL.md)** | 规划结构、撰写润色并核验英文学术论文 |
+| 🧑‍⚖️ **[paper-review](./skills/paper-review/SKILL.md)** | 以顶会 PC 视角审稿并推动论文修改与 rebuttal |
 
 ---
 

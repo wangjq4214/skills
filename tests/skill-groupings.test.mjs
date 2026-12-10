@@ -54,7 +54,10 @@ test('skills.sh.json and .claude-plugin/marketplace.json stay in sync with skill
   for (const name of byPlugin.get('grimoire') ?? []) {
     assert.ok(name.startsWith('grimoire-'), `unexpected non-grimoire skill in grimoire group: ${name}`);
   }
+  for (const name of byPlugin.get('paper') ?? []) {
+    assert.ok(name.startsWith('paper-'), `unexpected non-paper skill in paper group: ${name}`);
+  }
   for (const name of byPlugin.get('common') ?? []) {
-    assert.ok(!name.startsWith('grimoire-'), `grimoire skill should not be in common group: ${name}`);
+    assert.ok(!name.startsWith('grimoire-') && !name.startsWith('paper-'), `grouped skill should not be in common group: ${name}`);
   }
 });

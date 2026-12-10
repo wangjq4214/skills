@@ -32,6 +32,17 @@
       ]
     },
     {
+      "name": "paper",
+      "description": "English academic paper research, writing, and review skills",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/paper-research",
+        "./skills/paper-write",
+        "./skills/paper-review"
+      ]
+    },
+    {
       "name": "common",
       "description": "General-purpose standalone skills",
       "source": "./",

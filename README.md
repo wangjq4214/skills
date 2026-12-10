@@ -46,11 +46,14 @@ Most agent skill collections are flat prompt libraries: "Here's a prompt for X, 
 ## 🚀 Quick Start
 
 ```bash
-# Interactive grouped install (toggle "Grimoire" or "Common" to batch-select)
+# Interactive grouped install (toggle "Grimoire", "Paper", or "Common" to batch-select)
 pnpx skills@latest add wangjq4214/skills
 
 # Batch install all Grimoire skills
 pnpx skills@latest add wangjq4214/skills --skill "grimoire-*"
+
+# Batch install Paper skills
+pnpx skills@latest add wangjq4214/skills --skill "paper-*"
 
 # Batch install Common skills
 pnpx skills@latest add wangjq4214/skills --skill commit skill-forge
@@ -156,6 +159,9 @@ These skills may be selected by the model when relevant, or invoked explicitly b
 | 🧭 **[grimoire-map](./skills/grimoire-map/SKILL.md)** | Persist and incrementally refresh an evidence-backed codebase map |
 | 🏗️ **[grimoire-improve](./skills/grimoire-improve/SKILL.md)** | Audit structure and implement authorized responsibility improvements |
 | 🧹 **[grimoire-simplify](./skills/grimoire-simplify/SKILL.md)** | Simplify behavior-preserving code from one function to a repository |
+| 🔬 **[paper-research](./skills/paper-research/SKILL.md)** | Frame research questions, design methods, and plan discriminating experiments |
+| ✍️ **[paper-write](./skills/paper-write/SKILL.md)** | Structure, draft, tighten, and verify English academic manuscripts |
+| 🧑‍⚖️ **[paper-review](./skills/paper-review/SKILL.md)** | Critique papers like a conference PC reviewer and drive revisions/rebuttals |
 
 ---
 
