@@ -33,12 +33,13 @@
     },
     {
       "name": "paper",
-      "description": "English academic paper research, writing, and review skills",
+      "description": "English academic paper research, writing, figure, and review skills",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/paper-research",
         "./skills/paper-write",
+        "./skills/paper-figure",
         "./skills/paper-review"
       ]
     },

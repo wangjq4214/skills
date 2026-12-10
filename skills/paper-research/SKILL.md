@@ -5,7 +5,7 @@ description: Use when formulating or tightening a paper's scientific question, u
 
 # Paper Research (Framing & Design)
 
-Turn an open research problem or review flaw into a coherent framing, executable method, and discriminating evidence plan. Read the paper's existing record, design/evidence notes, and relevant code or manuscript first. Apply [the paper record protocol](references/paper-record.md) when framing, design, or evidence plans change; discussion alone does not authorize manuscript edits.
+Turn an open research problem or review flaw into a coherent framing, executable method, and discriminating evidence plan. Read the paper's existing record, design/evidence notes, and relevant code or manuscript first. Apply [the paper record protocol](references/paper-record.md) when framing, design, or evidence plans change; discussion alone does not authorize manuscript edits. Use plain ASCII notation (`T_best`, `<=`) in terminal discussion rather than complex LaTeX math blocks.
 
 Match entry to the request:
 - **Framing / motivation / RQs**: lead with a concise candidate framing (**one sentence for the overarching question, one sentence per subquestion**) and refine only disputed links.
@@ -29,7 +29,7 @@ Match entry to the request:
 
 - **Claim-to-experiment map**: for each core claim, specify **fixed conditions, varied factor, fair baseline, metric, and the outcome that would falsify or narrow the claim**. Explicitly distinguish optimization proxies from target end metrics.
 - **Smallest decisive experiment**: prioritize the smallest experiment that resolves the next uncertainty; skip defensive controls for peripheral edge cases.
-- **Fairness, costs, and bounds**: match capabilities, information, resources, and tuning effort against strong practical baselines. Measure real outcomes (never let a predictor validate itself), separate calibration from validation, and account for compute, memory, communication, and online overhead. Compare heuristics against a valid bound or tractable optimum under matching constraints; never call a budgeted search optimal. Report zero or negative results honestly and narrow scope accordingly.
+- **Fairness, costs, and bounds**: match capabilities, information, resources, and tuning effort against strong practical baselines. Never guess experimental settings—inspect actual scripts or logs when uncertain. Measure real outcomes (never let a predictor validate itself), separate calibration from validation, and account for compute, memory, communication, and online overhead. Compare heuristics against a valid bound or tractable optimum under matching constraints; never call a budgeted search optimal. State testbed/emulation scope positively (which workload features and constraints it isolates), and report zero or negative results honestly.
 
 ## Handoff
 

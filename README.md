@@ -161,6 +161,7 @@ These skills may be selected by the model when relevant, or invoked explicitly b
 | 🧹 **[grimoire-simplify](./skills/grimoire-simplify/SKILL.md)** | Simplify behavior-preserving code from one function to a repository |
 | 🔬 **[paper-research](./skills/paper-research/SKILL.md)** | Frame research questions, design methods, and plan discriminating experiments |
 | ✍️ **[paper-write](./skills/paper-write/SKILL.md)** | Structure, draft, tighten, and verify English academic manuscripts |
+| 📊 **[paper-figure](./skills/paper-figure/SKILL.md)** | Design, style, and audit conference-grade paper figures, tables, and algorithms |
 | 🧑‍⚖️ **[paper-review](./skills/paper-review/SKILL.md)** | Critique papers like a conference PC reviewer and drive revisions/rebuttals |
 
 ---

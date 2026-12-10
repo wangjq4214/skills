@@ -1,0 +1,52 @@
+% Shared TikZ palette and restrained academic systems-paper style
+% Usage in standalone TikZ figure: \input{../../../styles/tikz-paper.tex}
+% Design baseline:
+%   - Print-safe pastel fills + solid black borders (no nested translucent pill cards)
+%   - Readable sans-serif typography scaled 1:1 for single/double-column figures
+%   - No exclamation marks in labels
+
+\usepackage[condensed]{roboto}
+
+% Print-safe color palette (harmonized with reparto-palette.tex)
+\definecolor{paperBlue}{HTML}{3882BD}
+\definecolor{paperBlueFill}{HTML}{C6E2F8}
+\definecolor{paperOrg}{HTML}{D8832A}
+\definecolor{paperOrgFill}{HTML}{FADCB8}
+\definecolor{paperTeal}{HTML}{3E8B7E}
+\definecolor{paperTealFill}{HTML}{CBE7E1}
+\definecolor{paperCoral}{HTML}{D05345}
+\definecolor{paperCoralFill}{HTML}{FCD5D0}
+\definecolor{paperPurp}{HTML}{6D5EC0}
+\definecolor{paperPurpFill}{HTML}{DDD8F6}
+\definecolor{paperGray}{HTML}{3B3838}
+\definecolor{paperMuted}{HTML}{736E6E}
+\definecolor{paperLightFill}{HTML}{F2F2F2}
+
+% Typography tiers (1:1 at 8.45cm single-column width)
+\newcommand{\figTitle}{\sffamily\bfseries\fontsize{8.5}{9.5}\selectfont}
+\newcommand{\figLabel}{\sffamily\fontsize{8.0}{9.0}\selectfont}
+\newcommand{\figTick}{\sffamily\fontsize{7.5}{8.5}\selectfont}
+\newcommand{\figAnnot}{\sffamily\fontsize{7.0}{8.0}\selectfont}
+% Double-column tiers
+\newcommand{\figTitleWide}{\sffamily\bfseries\fontsize{9.5}{10.5}\selectfont}
+\newcommand{\figLabelWide}{\sffamily\fontsize{9.0}{10.0}\selectfont}
+\newcommand{\figTickWide}{\sffamily\fontsize{8.5}{9.5}\selectfont}
+\newcommand{\figAnnotWide}{\sffamily\fontsize{8.0}{9.0}\selectfont}
+
+% Restrained TikZ node/edge styles (crisp black strokes, subtle corners)
+\tikzset{
+  paper box/.style={
+    draw=black, line width=0.65pt, fill=white,
+    rounded corners=1.5pt, inner sep=3.5pt, font=\figLabel
+  },
+  paper module/.style={
+    draw=black, dashed, line width=0.6pt, fill=paperLightFill!50,
+    rounded corners=1.5pt, inner sep=4.5pt, font=\figTitle
+  },
+  paper accent blue/.style={paper box, fill=paperBlueFill},
+  paper accent org/.style={paper box, fill=paperOrgFill},
+  paper accent teal/.style={paper box, fill=paperTealFill},
+  paper accent coral/.style={paper box, fill=paperCoralFill},
+  paper accent purp/.style={paper box, fill=paperPurpFill},
+  paper arrow/.style={->, >=stealth, draw=black, line width=0.7pt},
+}

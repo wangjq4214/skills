@@ -161,6 +161,7 @@ Grimoire Skills 分为两种调用方式：
 | 🧹 **[grimoire-simplify](./skills/grimoire-simplify/SKILL.md)** | 保持行为，从单函数到全仓简化与减量 |
 | 🔬 **[paper-research](./skills/paper-research/SKILL.md)** | 提炼论文研究问题、设计方法与可证伪实验方案 |
 | ✍️ **[paper-write](./skills/paper-write/SKILL.md)** | 规划结构、撰写润色并核验英文学术论文 |
+| 📊 **[paper-figure](./skills/paper-figure/SKILL.md)** | 设计、套用顶会样式并核验论文图表与算法块 |
 | 🧑‍⚖️ **[paper-review](./skills/paper-review/SKILL.md)** | 以顶会 PC 视角审稿并推动论文修改与 rebuttal |
 
 ---

@@ -5,9 +5,9 @@ Read this reference when editing LaTeX/BibTeX source files or checking page/colu
 ## Build and diff checks
 
 1. Finish all file edits before launching compilation (never edit and compile in the same parallel tool batch).
-2. Compile with bibliography (e.g., copy/keep `.bbl` in the output directory and run two passes) so real citation widths apply. Force a rebuild (`latexmk -g`) when `\input` files or PDF figures change.
+2. Compile with bibliography (copy/keep `.bbl` in the output directory and run two passes) so real citation widths apply. If the main `.pdf`/`.log` is locked by a viewer or read-only (common on Windows), compile into a temporary directory with `pdflatex -interaction=nonstopmode -output-directory=<tmp>` after copying `.bbl` there. Force a rebuild (`latexmk -g`) when `\input` files or standalone PDF figures change.
 3. Check the diff for authorized scope, consistent terminology, intact citations/placeholders, and abstract/introduction/conclusion consistency (flag drift in out-of-scope files rather than editing them without permission).
-4. Run `uv run python scripts/paper_check.py` (`prose`, `refs`, and `layout` on the compiled PDF) when available to catch mechanical issues deterministically before manual review.
+4. Run the bundled deterministic checker [../scripts/paper_check.py](../scripts/paper_check.py) (standard-library Python; `prose`, `refs`, and `layout` on the compiled PDF, e.g. `python <skill-dir>/scripts/paper_check.py prose <tex-or-dir>`) to catch rhythm, AI-word, bibliography, stale-label, and orphan-line issues before manual review.
 
 ## Layout, orphan lines, and page budgets
 

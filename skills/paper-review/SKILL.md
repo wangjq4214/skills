@@ -30,9 +30,10 @@ Then evaluate only what matters to that verdict:
 - **Format each finding concisely**: `Location → Defect → Impact on contribution → Smallest remedy` (specify whether to *replace, cut, move,* or *add*; prefer replacing/cutting over adding defensive prose).
 - **Route to the right fix**:
   - *Wording / structure*: fix scope, comparison, or flow via [paper-write](../paper-write/SKILL.md).
+  - *Figures / tables / algorithms*: fix visual design or figure–prose mismatches via [paper-figure](../paper-figure/SKILL.md).
   - *Design / evidence*: flag unresolved mechanisms, tradeoffs, or missing discriminating experiments for [paper-research](../paper-research/SKILL.md); never paper over missing evidence with defensive text.
 
-If asked for a score, state the scope and subjective scale explicitly (an introduction-only score is not a full-paper acceptance prediction).
+In terminal review replies, prefer plain ASCII symbols (`T_best`, `<=`) over complex LaTeX math blocks. If asked for a score, state the scope and subjective scale explicitly (an introduction-only score is not a full-paper acceptance prediction).
 
 ## Re-review and rebuttal
 

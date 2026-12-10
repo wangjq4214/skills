@@ -61,3 +61,27 @@ test('skills.sh.json and .claude-plugin/marketplace.json stay in sync with skill
     assert.ok(!name.startsWith('grimoire-') && !name.startsWith('paper-'), `grouped skill should not be in common group: ${name}`);
   }
 });
+
+function markdownFiles(dir) {
+  return readdirSync(join(root, dir), { withFileTypes: true }).flatMap(entry => {
+    const rel = `${dir}/${entry.name}`;
+    return entry.isDirectory() ? markdownFiles(rel) : rel.endsWith('.md') ? [rel] : [];
+  });
+}
+
+test('paper skills have valid local links and bundled assets/scripts', () => {
+  const paperSkills = ['paper-research', 'paper-write', 'paper-figure', 'paper-review'];
+  for (const name of paperSkills) {
+    for (const mdPath of markdownFiles(`skills/${name}`)) {
+      const text = readFileSync(join(root, mdPath), 'utf8');
+      for (const [, target] of text.matchAll(/\[[^\]]*\]\(([^\s)]+)\)/g)) {
+        if (/^(?:[a-z]+:|#)/i.test(target)) continue;
+        const destination = decodeURIComponent(target.split('#')[0]);
+        assert.ok(existsSync(resolve(root, dirname(mdPath), destination)), `${mdPath} -> ${target}`);
+      }
+    }
+  }
+  assert.ok(existsSync(join(root, 'skills/paper-figure/assets/osdi.mplstyle')));
+  assert.ok(existsSync(join(root, 'skills/paper-figure/assets/tikz-paper.tex')));
+  assert.ok(existsSync(join(root, 'skills/paper-write/scripts/paper_check.py')));
+});

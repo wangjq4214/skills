@@ -1,0 +1,57 @@
+# Shared Matplotlib style for systems conference papers (OSDI/SOSP/NSDI/EuroSys)
+# Usage: plt.style.use("styles/osdi.mplstyle")
+# Matches the print-safe palette from papers/reparto/fig/reparto-palette.tex
+# with crisp black bar/box edges and body-matched typography at 3.33in single-column width.
+
+figure.figsize: 3.33, 2.05
+figure.dpi: 300
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.02
+
+# Typography (close to 9-10pt body text at 1:1 column width)
+font.family: sans-serif
+font.sans-serif: DejaVu Sans, Arial, Helvetica
+font.size: 8.5
+axes.titlesize: 9.0
+axes.titleweight: bold
+axes.labelsize: 8.5
+xtick.labelsize: 8.0
+ytick.labelsize: 8.0
+legend.fontsize: 7.8
+
+# Crisp black strokes and restrained grid
+axes.edgecolor: #000000
+axes.linewidth: 0.8
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.axisbelow: True
+grid.color: #D8D8D8
+grid.linestyle: --
+grid.linewidth: 0.5
+
+# Bars and patches: solid black borders, never pale-colored outlines
+patch.edgecolor: #000000
+patch.linewidth: 0.7
+patch.force_edgecolor: True
+
+# Lines and markers
+lines.linewidth: 1.4
+lines.markersize: 4.5
+
+# Legend: clean, no heavy translucent cards
+legend.frameon: True
+legend.facecolor: #FFFFFF
+legend.edgecolor: #000000
+legend.framealpha: 1.0
+legend.fancybox: False
+legend.borderpad: 0.3
+legend.handlelength: 1.5
+
+# Print-safe color cycle (Blue, Orange, Teal, Coral, Purple, Slate)
+axes.prop_cycle: cycler('color', ['3882BD', 'D8832A', '3E8B7E', 'D05345', '6D5EC0', '3B3838'])
+
+# Embed TrueType fonts in PDF/PS (Type 42) for camera-ready submission
+pdf.fonttype: 42
+ps.fonttype: 42
