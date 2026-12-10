@@ -94,38 +94,52 @@ test('map wire example resolves its inventory and reproduces its snapshot finger
   assert.equal(index.coverage.unclassified, entries.filter(entry => entry.moduleId === null).length);
 });
 
-test('README invocation tables match all registered skill metadata', () => {
-  const names = JSON.parse(read('skills.sh.json')).groupings.flatMap(group => group.skills);
-  for (const [doc, userHeading, modelHeading] of [
-    ['README.md', '### 👤 User-invoked', '### 🤖 Model-invoked'],
-    ['README_zh.md', '### 👤 用户调用', '### 🤖 模型调用'],
+test('README suite catalogs match all registered skill groupings and invocation metadata', () => {
+  const groupings = JSON.parse(read('skills.sh.json')).groupings;
+  const suiteHeadings = {
+    Grimoire: '### 🔮 Grimoire',
+    Paper: '### 📄 Paper',
+    Common: '### 🧰 Common',
+  };
+  for (const [doc, userBadge, autoBadge] of [
+    ['README.md', '`👤 User`', '`🤖 Auto`'],
+    ['README_zh.md', '`👤 用户调用`', '`🤖 自动调用`'],
   ]) {
     const source = read(doc);
-    const section = heading => {
-      assert.ok(source.includes(heading), `${doc}: ${heading}`);
-      return source.split(heading)[1].split(/^#{2,3} /m)[0];
-    };
-    const userSection = section(userHeading);
-    const modelSection = section(modelHeading);
-    for (const name of names) {
-      const path = `skills/${name}/SKILL.md`;
-      const metadata = read(path).match(/^---\n([\s\S]*?)\n---/)[1];
-      const userOnly = /^disable-model-invocation: true$/m.test(metadata);
-      const link = `](./${path})`;
-      assert.equal(userSection.split(link).length - 1, userOnly ? 1 : 0, `${doc}: ${name} user table`);
-      assert.equal(modelSection.split(link).length - 1, userOnly ? 0 : 1, `${doc}: ${name} model table`);
+    const sections = Object.fromEntries(
+      groupings.map(group => {
+        const heading = suiteHeadings[group.title];
+        assert.ok(heading, `unmapped suite heading for ${group.title}`);
+        assert.ok(source.includes(heading), `${doc}: missing ${heading}`);
+        return [group.title, source.split(heading)[1].split(/^#{2,3} /m)[0]];
+      })
+    );
+    for (const group of groupings) {
+      for (const name of group.skills) {
+        const path = `skills/${name}/SKILL.md`;
+        const metadata = read(path).match(/^---\n([\s\S]*?)\n---/)[1];
+        const userOnly = /^disable-model-invocation: true$/m.test(metadata);
+        const link = `](./${path})`;
+        for (const [title, body] of Object.entries(sections)) {
+          assert.equal(body.split(link).length - 1, title === group.title ? 1 : 0, `${doc}: ${name} in ${title}`);
+        }
+        const row = sections[group.title].split('\n').find(line => line.includes(link));
+        assert.ok(row, `${doc}: table row missing for ${name}`);
+        assert.ok(row.includes(userOnly ? userBadge : autoBadge), `${doc}: ${name} invocation badge`);
+        assert.ok(!row.includes(userOnly ? autoBadge : userBadge), `${doc}: ${name} conflicting badge`);
+      }
     }
   }
 });
 
-test('refactoring guidance is nested under Quick Start', () => {
-  for (const [doc, quickStart, refactoring] of [
-    ['README.md', '## 🚀 Quick Start', '### Repository-scale refactoring'],
-    ['README_zh.md', '## 🚀 快速开始', '### 大型代码库改造'],
+test('refactoring guidance is nested under Workflows', () => {
+  for (const [doc, workflows, refactoring] of [
+    ['README.md', '## 🧭 Workflows', '### Repository-Scale Refactoring (`Grimoire`)'],
+    ['README_zh.md', '## 🧭 工作流速览', '### 大型代码库改造（`Grimoire`）'],
   ]) {
     const source = read(doc);
-    assert.ok(source.includes(quickStart), doc);
-    assert.ok(source.split(quickStart)[1].split(/^## /m)[0].includes(refactoring), doc);
+    assert.ok(source.includes(workflows), doc);
+    assert.ok(source.split(workflows)[1].split(/^## /m)[0].includes(refactoring), doc);
   }
 });
 
