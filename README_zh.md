@@ -46,7 +46,14 @@
 ## 🚀 快速开始
 
 ```bash
+# 交互式分组安装（选中 "Grimoire" 或 "Common" 组名按空格即可整组全选）
 pnpx skills@latest add wangjq4214/skills
+
+# 批量安装全部 Grimoire 技能
+pnpx skills@latest add wangjq4214/skills --skill "grimoire-*"
+
+# 批量安装 Common 技能
+pnpx skills@latest add wangjq4214/skills --skill commit skill-forge
 ```
 
 > 💡 每个技能都可单独使用。无需先完成整条 Grimoire 流程。

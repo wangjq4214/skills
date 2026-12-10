@@ -1,0 +1,45 @@
+{
+  "name": "wangjq4214-skills",
+  "owner": {
+    "name": "wangjq4214"
+  },
+  "plugins": [
+    {
+      "name": "grimoire",
+      "description": "Structured Grimoire workflow skills for coding agents",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/grimoire-init",
+        "./skills/grimoire-tidy",
+        "./skills/grimoire-retro",
+        "./skills/grimoire-clarify",
+        "./skills/grimoire-record",
+        "./skills/grimoire-refine",
+        "./skills/grimoire-spec",
+        "./skills/grimoire-plan",
+        "./skills/grimoire-slice",
+        "./skills/grimoire-map",
+        "./skills/grimoire-improve",
+        "./skills/grimoire-simplify",
+        "./skills/grimoire-refactor",
+        "./skills/grimoire-loop",
+        "./skills/grimoire-debug",
+        "./skills/grimoire-implement",
+        "./skills/grimoire-test",
+        "./skills/grimoire-check",
+        "./skills/grimoire-review"
+      ]
+    },
+    {
+      "name": "common",
+      "description": "General-purpose standalone skills",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/commit",
+        "./skills/skill-forge"
+      ]
+    }
+  ]
+}

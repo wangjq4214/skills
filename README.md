@@ -46,7 +46,14 @@ Most agent skill collections are flat prompt libraries: "Here's a prompt for X, 
 ## 🚀 Quick Start
 
 ```bash
+# Interactive grouped install (toggle "Grimoire" or "Common" to batch-select)
 pnpx skills@latest add wangjq4214/skills
+
+# Batch install all Grimoire skills
+pnpx skills@latest add wangjq4214/skills --skill "grimoire-*"
+
+# Batch install Common skills
+pnpx skills@latest add wangjq4214/skills --skill commit skill-forge
 ```
 
 > 💡 Every skill can be used independently. You do not need to complete the whole Grimoire pipeline first.
