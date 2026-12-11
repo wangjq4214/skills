@@ -12,7 +12,6 @@
       "skills": [
         "./skills/grimoire-init",
         "./skills/grimoire-tidy",
-        "./skills/grimoire-retro",
         "./skills/grimoire-clarify",
         "./skills/grimoire-record",
         "./skills/grimoire-refine",
@@ -50,6 +49,7 @@
       "strict": false,
       "skills": [
         "./skills/commit",
+        "./skills/retro",
         "./skills/skill-forge"
       ]
     }

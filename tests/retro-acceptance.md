@@ -4,7 +4,7 @@ These are unexecuted behavioral scenarios, not passing tests. `retro-skill.test.
 
 ## Selection check
 
-Using only the description, expect explicit requests to investigate repeated agent corrections, review task execution, find recurring problems across historical conversations, or compare workflow versions to fit retro. Paraphrases such as "use grimoire-retro to work out why I keep reminding you to test" and "use grimoire-retro to find wasted work in last month's sessions" should fit. Ordinary API debugging, PR review, domain-knowledge recording, and an isolated correction without a retrospective request should not initiate retro automatically. Explicit-invocation restrictions still apply; description relevance is not automatic-selection permission.
+Using only the description, expect explicit requests to investigate repeated agent corrections, review task execution, find recurring problems across historical conversations, or compare workflow versions to fit retro. Paraphrases such as "use retro to work out why I keep reminding you to test" and "use retro to find wasted work in last month's sessions" should fit. Ordinary API debugging, PR review, domain-knowledge recording, and an isolated correction without a retrospective request should not initiate retro automatically. Explicit-invocation restrictions still apply; description relevance is not automatic-selection permission.
 
 ## Behavioral checks
 

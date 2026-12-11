@@ -32,9 +32,9 @@
 
 | 套件 | 数量 | 定位 |
 | --- | :---: | --- |
-| 🔮 **Grimoire** | 19 | 端到端软件工程工作流：需求澄清、规格与拆分、规划、调试、实现、QA、全仓重构与会话复盘 |
+| 🔮 **Grimoire** | 18 | 端到端软件工程工作流：需求澄清、规格与拆分、规划、调试、实现、QA 与全仓重构 |
 | 📄 **Paper** | 4 | 英文学术论文全流程：研究问题与实验设计、正文撰写与 LaTeX 核验、顶会图表制作、PC 视角审稿与 Rebuttal |
-| 🧰 **Common** | 2 | 日常独立工具：Conventional Commit 提交规范与 Agent 技能锻造/审查 |
+| 🧰 **Common** | 3 | 日常独立工具：Conventional Commit 提交规范、Agent 会话复盘与技能锻造/审查 |
 
 ### 安装
 
@@ -47,7 +47,7 @@ pnpx skills@latest add wangjq4214/skills
 # 按套件批量安装
 pnpx skills@latest add wangjq4214/skills --skill "grimoire-*"
 pnpx skills@latest add wangjq4214/skills --skill "paper-*"
-pnpx skills@latest add wangjq4214/skills --skill commit skill-forge
+pnpx skills@latest add wangjq4214/skills --skill commit retro skill-forge
 ```
 
 **通过 Claude Code 插件市场安装：**
@@ -95,7 +95,6 @@ pnpx skills@latest add wangjq4214/skills --skill commit skill-forge
   └─ 复杂／多步骤    → plan → implement → test → review + check → 评估 ↺
 
 文档整理       grimoire-tidy    → 沉淀长期知识，安全清理冗余 spec / ticket
-会话复盘       grimoire-retro   → 分析 Agent 失误或跨会话重复摩擦
 ```
 
 - [grimoire-refine](./skills/grimoire-refine/SKILL.md) 协调需求讨论（`clarify`），仅将具备长期价值的上下文写入知识库（`record`），按需交接 `spec` / `slice`。
@@ -140,7 +139,6 @@ paper-research  →  paper-write  +  paper-figure  →  paper-review
 | --- | :---: | --- | --- |
 | 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `👤 用户调用` | 初始化 | 按需初始化 `.grimoire/` 项目知识库与 Agent 注册 |
 | 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `👤 用户调用` | 维护 | 沉淀长期知识，在保留活跃契约的前提下清理冗余 spec/ticket |
-| 🔎 **[grimoire-retro](./skills/grimoire-retro/SKILL.md)** | `👤 用户调用` | 维护 | 调查 Agent 错误并对当前或历史会话做防复发复盘 |
 | 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `👤 用户调用` | 需求设计 | 协调澄清、上下文落盘、规格、工单与执行交接 |
 | 🔍 **[grimoire-clarify](./skills/grimoire-clarify/SKILL.md)** | `🤖 自动调用` | 需求设计 | 只解决会阻塞行动的关键歧义 |
 | 🧠 **[grimoire-record](./skills/grimoire-record/SKILL.md)** | `🤖 自动调用` | 需求设计 | 维护持久的项目术语、领域关系与架构决策（ADR） |
@@ -172,6 +170,7 @@ paper-research  →  paper-write  +  paper-figure  →  paper-review
 | 技能 | 调用方式 | 描述 |
 | --- | :---: | --- |
 | ✍️ **[commit](./skills/commit/SKILL.md)** | `👤 用户调用` | 起草并执行经确认的 gitmoji + Conventional Commit 提交 |
+| 🔎 **[retro](./skills/retro/SKILL.md)** | `👤 用户调用` | 调查 Agent 错误并对当前或历史会话做防复发复盘 |
 | 🔨 **[skill-forge](./skills/skill-forge/SKILL.md)** | `👤 用户调用` | 创建、审查和精简 Agent 技能，持续提升指令信号密度 |
 
 ---

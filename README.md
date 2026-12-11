@@ -32,9 +32,9 @@ Unlike flat prompt libraries that leave the model guessing when and how to apply
 
 | Suite | Skills | Focus |
 | --- | :---: | --- |
-| 🔮 **Grimoire** | 19 | End-to-end software engineering: refinement, specs, slicing, planning, debugging, implementation, QA, repo-scale refactoring, and retrospectives |
+| 🔮 **Grimoire** | 18 | End-to-end software engineering: refinement, specs, slicing, planning, debugging, implementation, QA, and repo-scale refactoring |
 | 📄 **Paper** | 4 | English academic paper lifecycle: research framing, manuscript drafting & LaTeX verification, conference figures/tables, and PC-style review & rebuttal |
-| 🧰 **Common** | 2 | Standalone daily utilities: Conventional Commits and skill authoring/auditing |
+| 🧰 **Common** | 3 | Standalone daily utilities: Conventional Commits, agent retrospectives, and skill authoring/auditing |
 
 ### Install
 
@@ -47,7 +47,7 @@ pnpx skills@latest add wangjq4214/skills
 # Batch install by suite
 pnpx skills@latest add wangjq4214/skills --skill "grimoire-*"
 pnpx skills@latest add wangjq4214/skills --skill "paper-*"
-pnpx skills@latest add wangjq4214/skills --skill commit skill-forge
+pnpx skills@latest add wangjq4214/skills --skill commit retro skill-forge
 ```
 
 **Via Claude Code Plugin Marketplace:**
@@ -95,7 +95,6 @@ Execution      grimoire-loop
   └─ Complex / multi-step → plan → implement → test → review + check → assess ↺
 
 Cleanup        grimoire-tidy    → consolidate durable knowledge, retire redundant specs/tickets
-Retrospective  grimoire-retro   → investigate agent mistakes or recurring session friction
 ```
 
 - [grimoire-refine](./skills/grimoire-refine/SKILL.md) coordinates requirements discussion (`clarify`), persists only lasting project knowledge (`record`), and optionally hands off to `spec` / `slice`.
@@ -140,7 +139,6 @@ Invocation modes:
 | --- | :---: | --- | --- |
 | 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `👤 User` | Setup | Bootstrap optional `.grimoire/` project knowledge store and agent registration |
 | 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `👤 User` | Maintenance | Consolidate durable knowledge and retire redundant specs/tickets safely |
-| 🔎 **[grimoire-retro](./skills/grimoire-retro/SKILL.md)** | `👤 User` | Maintenance | Investigate agent mistakes and retrospect on current or historical sessions |
 | 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `👤 User` | Design | Coordinate clarification, context recording, specs, tickets, and execution handoff |
 | 🔍 **[grimoire-clarify](./skills/grimoire-clarify/SKILL.md)** | `🤖 Auto` | Design | Resolve only material blocking ambiguity |
 | 🧠 **[grimoire-record](./skills/grimoire-record/SKILL.md)** | `🤖 Auto` | Design | Maintain durable project terminology, domain context, and ADRs |
@@ -172,6 +170,7 @@ Invocation modes:
 | Skill | Mode | Description |
 | --- | :---: | --- |
 | ✍️ **[commit](./skills/commit/SKILL.md)** | `👤 User` | Draft and execute an approved gitmoji-prefixed Conventional Commit |
+| 🔎 **[retro](./skills/retro/SKILL.md)** | `👤 User` | Investigate agent mistakes and retrospect on current or historical sessions |
 | 🔨 **[skill-forge](./skills/skill-forge/SKILL.md)** | `👤 User` | Create, review, and prune agent skills to maximize instruction signal density |
 
 ---

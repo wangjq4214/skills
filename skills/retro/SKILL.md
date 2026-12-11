@@ -1,5 +1,5 @@
 ---
-name: grimoire-retro
+name: retro
 description: Use when explicitly invoked to investigate a specific or recurring agent mistake or repeated user corrections, retrospect on task execution, analyze historical sessions for recurring problems, or compare agent behavior before and after workflow changes. Not for ordinary product debugging or code review.
 disable-model-invocation: true
 ---

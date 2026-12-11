@@ -6,7 +6,6 @@
       "skills": [
         "grimoire-init",
         "grimoire-tidy",
-        "grimoire-retro",
         "grimoire-clarify",
         "grimoire-record",
         "grimoire-refine",
@@ -38,6 +37,7 @@
       "title": "Common",
       "skills": [
         "commit",
+        "retro",
         "skill-forge"
       ]
     }

@@ -6,8 +6,8 @@ import test from 'node:test';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(resolve(root, path), 'utf8').replace(/\r\n/g, '\n');
-const path = 'skills/grimoire-retro/SKILL.md';
-const reference = 'skills/grimoire-retro/references/history-analysis.md';
+const path = 'skills/retro/SKILL.md';
+const reference = 'skills/retro/references/history-analysis.md';
 const source = read(path);
 const history = read(reference);
 
@@ -15,12 +15,12 @@ const history = read(reference);
 test('static: retro has explicit invocation and registry/documentation entries', () => {
   const metadata = source.match(/^---\n([\s\S]*?)\n---/);
   assert.ok(metadata);
-  assert.match(metadata[1], /^name: grimoire-retro$/m);
+  assert.match(metadata[1], /^name: retro$/m);
   assert.match(metadata[1], /^disable-model-invocation: true$/m);
   const description = metadata[1].match(/^description: (.+)$/m)?.[1];
   assert.ok(description && description.length <= 1024);
   const entries = JSON.parse(read('skills.sh.json')).groupings.flatMap(group => group.skills);
-  assert.equal(entries.filter(name => name === 'grimoire-retro').length, 1);
+  assert.equal(entries.filter(name => name === 'retro').length, 1);
   for (const doc of ['README.md', 'README_zh.md']) assert.ok(read(doc).includes(`./${path}`));
 });
 
