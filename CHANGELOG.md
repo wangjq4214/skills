@@ -1,5 +1,19 @@
 # skills
 
+## 0.7.0
+
+### Minor Changes
+
+- eb96a33: Add `paper-figure` with bundled Matplotlib (`osdi.mplstyle`) and TikZ (`tikz-paper.tex`) templates for standalone figure creation and figure–prose alignment, bundle `paper_check.py` inside `paper-write/scripts/` for self-contained deterministic verification, and add missing surgical-edit, scope-confirmation, positive-boundary, and terminal-math conventions across the `Paper` skill group.
+- 5dbb123: Add `.claude-plugin/marketplace.json` plugin groupings (`grimoire`, `paper`, `common`) for grouped batch installation via the `skills` CLI, and import the three English academic paper skills (`paper-research`, `paper-write`, `paper-review`) under the `Paper` group with registry sync tests and updated bilingual Quick Start docs.
+- e0a5e4a: Add explicitly invoked retro for evidence-based agent correction and retrospectives across current or historical sessions, without host-specific scripts or automatic persistence.
+
+### Patch Changes
+
+- 33c8878: Guide grimoire-implement to compare extending an existing mechanism, application-layer composition, and a new general-purpose component before adding shared components. Choose by responsibility, contract, and current boundary value rather than consumer count, and explicitly trigger this guidance from Change boundaries.
+- 991e9b5: Add a UI-only reference to grimoire-implement without changing non-UI workflows. For ambiguous visual requests, establish reference components, material mechanisms, and key states; use local previews when needed without requiring user confirmation for every UI change. Provide openable absolute paths for file previews or URLs for running previews, and distinguish automated rendering checks from native-window acceptance. Reuse existing design components and select state checks according to the changed risks.
+- 9d8cf55: Prevent premature verification stops in grimoire-test after tool or command failures: distinguish blocked checks from runnable ones, try reasonable authorized alternatives, and continue unaffected checks. Reporting limitations does not excuse skipping feasible, authorized verification. Preserve permission boundaries and avoid retries without a plausible path forward. Runtime behavior remains unverified.
+
 ## 0.6.0
 
 ### Minor Changes
