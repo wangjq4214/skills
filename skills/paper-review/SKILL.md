@@ -11,7 +11,7 @@ Review like a sharp conference PC member focused on whether the paper's **main c
 
 - **Passage-only review** (e.g., introduction only): judge strictly from the named text. Do not pull facts, numbers, or claims from other sections, records, or chat history unless the user asks for a cross-check. An unstated detail is unknown, not proof that the work is missing.
 - **Record-informed review**: apply [the paper record protocol](../paper-research/references/paper-record.md) when reviewing a tracked paper as a whole.
-- **Conditional assumptions**: if asked to assume experiments support the claims, assess the problem, novelty, and design rigorously under that assumption instead of repeating "needs numbers." Keep real evidence status unchanged.
+- **Conditional assumptions**: if asked to assume experiments support the claims, assess the problem, novelty, and design rigorously under that assumption instead of repeating "needs numbers." When reviewing an in-progress draft with placeholder results (e.g., `TBD` or placeholder macros), automatically separate findings into **(A) Immediately fixable now (no new experiments)** vs. **(B) Experiment-blocked**, while keeping real evidence status explicit.
 
 ## Put the main contribution first
 
@@ -27,6 +27,7 @@ Then evaluate only what matters to that verdict:
 
 - **Separate Major from Minor**: lead with the 2–5 **Major** issues that would change an accept/reject decision or weaken the core contribution. Keep **Minor** presentation issues brief and separate.
 - **Be direct, not defensive**: state clearly why a claim fails or why a reviewer would reject on it. Do not pad the review with excessive caveats, peripheral wishlist items, or requests for extra microbenchmarks/backends outside the paper's stated scope unless they invalidate a central claim. Before proposing a new experiment or ablation, inventory existing ablations and stated hardware/page limits; prefer sharpening or replacing an existing redundant comparison over stacking another ablation.
+- **Flag over-defensiveness**: call out repeated preemptive caveats, rebuttal-style denials, or redundant safety assurances that bloat the draft or invite reviewer skepticism; prefer cutting or reframing positively.
 - **Format each finding concisely**: `Location → Defect → Impact on contribution → Smallest remedy` (specify whether to *replace, cut, move,* or *add*; prefer replacing/cutting over adding defensive prose).
 - **Route to the right fix**:
   - *Wording / structure*: fix scope, comparison, or flow via [paper-write](../paper-write/SKILL.md).
@@ -39,4 +40,4 @@ In terminal review replies, prefer plain ASCII symbols (`T_best`, `<=`) over com
 
 - **Re-review**: diff against prior findings and mark each as *resolved*, *remaining*, or *newly introduced*. Do not recycle fixed criticisms or demand a fresh rewrite when only minor wording remains.
 - **Reviewer responses**: preserve reviewer/issue IDs and trace each point to a concrete manuscript change or reasoned clarification. Mark a change "completed" only after verifying it in the manuscript; proposed work stays proposed.
-- **Edits**: a review-only request does not authorize editing the manuscript. Present the concrete revision scope first; once authorized, apply edits, recheck abstract/intro/conclusion consistency, and verify compiled output via [latex-verify.md](../paper-write/references/latex-verify.md) when editing LaTeX.
+- **Edits**: a review-only request does not authorize editing. Present the revision scope first; once authorized, ground mechanism edits in local code if present, check new equations/rules for dimensional and lifecycle consistency, grep manuscript and figure sources when renaming terms, recheck abstract/intro/conclusion alignment, and run `paper_check.py` via [latex-verify.md](../paper-write/references/latex-verify.md) on LaTeX changes.

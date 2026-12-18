@@ -107,6 +107,7 @@ def cmd_prose(args: argparse.Namespace) -> int:
         banned_hits = []
         semi_hits = []
         anti_hits = []
+        bullet_hits = []
         for idx, line in enumerate(lines, 1):
             code = _strip_tex_comments(line)
             for m in BANNED_RE.finditer(code):
@@ -115,6 +116,8 @@ def cmd_prose(args: argparse.Namespace) -> int:
                 semi_hits.append(idx)
             for m in ANTITHESIS_RE.finditer(code):
                 anti_hits.append((idx, m.group(0)))
+            if re.search(r"\\begin\{(itemize|enumerate)\}", code):
+                bullet_hits.append(idx)
 
         # Consecutive paragraph-ending discourse markers
         paras = [p.strip() for p in re.split(r"\n\s*\n", no_comment) if p.strip()]
@@ -143,6 +146,8 @@ def cmd_prose(args: argparse.Namespace) -> int:
             print(f"  [ANTITHESIS] {rel}: {len(anti_hits)} 'rather than / not X, but Y' occurrences")
         if max_run >= 6:
             print(f"  [FLAT-RHYTHM] {rel}: {max_run} consecutive 13-25w sentences (consider length variation)")
+        if bullet_hits:
+            print(f"  [BULLET-LIST] {rel}: {len(bullet_hits)} list(s) ({', '.join(f'L{x}' for x in bullet_hits[:8])}); prefer continuous prose outside Contributions")
 
     print(f"\nProse check complete. Flagged items: {total_issues}")
     return 0
@@ -163,6 +168,8 @@ def cmd_refs(args: argparse.Namespace) -> int:
     sim_hits = []
     forbid_patterns = [re.compile(p) for p in (args.forbid or [])]
     forbid_hits = []
+    fig_labels: list[tuple[str, str, int]] = []
+    referenced_labels: set[str] = set()
 
     for f in tex_files:
         rel = str(f.relative_to(root))
@@ -174,6 +181,14 @@ def cmd_refs(args: argparse.Namespace) -> int:
             for pat in forbid_patterns:
                 if pat.search(code):
                     forbid_hits.append((rel, idx, pat.pattern, code.strip()[:90]))
+            if "fig" not in f.parts:
+                for m in re.finditer(r"\\label\{(fig:[^}]+)\}", code):
+                    fig_labels.append((m.group(1).strip(), rel, idx))
+            for m in re.finditer(r"\\(?:ref|cref|Cref|autoref|figref|Figref|fref|vref)\{([^}]+)\}", code):
+                for lbl in m.group(1).split(","):
+                    lbl = lbl.strip()
+                    if lbl:
+                        referenced_labels.add(lbl)
 
     # Figure-specific checks: exclamation marks in TikZ/figure labels
     fig_bangs = []
@@ -199,6 +214,11 @@ def cmd_refs(args: argparse.Namespace) -> int:
         print(f"Forbidden/stale label hits ({len(forbid_hits)} hits):")
         for rel, idx, pat, snippet in forbid_hits[:15]:
             print(f"  [{pat}] {rel}:L{idx}: {snippet}")
+    unref_figs = [(rel, idx, lbl) for lbl, rel, idx in fig_labels if lbl not in referenced_labels]
+    if unref_figs:
+        print(f"Unreferenced figure labels ({len(unref_figs)}):")
+        for rel, idx, lbl in unref_figs[:15]:
+            print(f"  {rel}:L{idx}: {lbl}")
 
     # BibTeX hygiene
     bib_files = sorted(root.rglob("*.bib"))
@@ -267,9 +287,10 @@ def cmd_layout(args: argparse.Namespace) -> int:
                     prev = lines[i - 1]
                     if not cur or not prev:
                         continue
-                    # Heuristic: paragraph tail line has 1-2 words, ends sentence, preceded by a long line
-                    words = cur.split()
-                    if 1 <= len(words) <= 2 and len(cur) <= 22 and cur[-1] in ".?!)" and len(prev) >= 35:
+                    # Heuristic: paragraph tail line has 1-2 words (excluding numeric citations), ends sentence, preceded by a long line
+                    cur_no_cite = re.sub(r"\s*\[[\d,\s–-]+\]", "", cur).strip()
+                    words = cur_no_cite.split()
+                    if cur_no_cite and 1 <= len(words) <= 2 and len(cur) <= 26 and cur[-1] in ".?!)" and len(prev) >= 35:
                         # Skip pure numbers / section headers / figure captions
                         if not re.match(r"^(\d+[\.\)]?|Fig\.|Figure|Table|Algorithm|\[\d+\])", cur):
                             orphans.append((pno, cur, prev[-45:]))

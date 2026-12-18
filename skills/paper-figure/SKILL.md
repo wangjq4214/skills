@@ -20,8 +20,8 @@ Before creating or redesigning a figure, confirm four items:
 - **Reuse bundled templates** instead of ad-hoc styling:
   - Matplotlib charts: [assets/osdi.mplstyle](assets/osdi.mplstyle) (3.33 in single-column baseline, 300 DPI, solid black edges, body-matched typography).
   - TikZ schematics: [assets/tikz-paper.tex](assets/tikz-paper.tex) (print-safe pastel fills, crisp black strokes, 1:1 single/double-column typography tiers).
-  - If the target project already provides its own `styles/` or palette file, follow the project's existing palette and macros.
-- **Keep diagrams restrained**: no exclamation marks in labels, no nested translucent rounded cards or pill badges, crisp solid black strokes/bar borders (or dashed module boundaries), and label fonts close to body text size.
+  - If the target project already provides its own `styles/` or palette file, follow the project's existing palette and macros; when the project or user references an existing paper/figure style, inspect the actual reference figure before drafting.
+- **Keep diagrams restrained**: no exclamation marks in labels, no nested translucent rounded cards or pill badges, crisp solid black strokes/bar borders (or dashed module boundaries), and label fonts close to body text size. Avoid text-heavy "box-of-sentences" schematics—convey mechanisms through spatial layout, arrows, and visual grouping rather than paragraphs inside boxes.
 
 ## 3. Figure–prose alignment audit
 
@@ -31,6 +31,7 @@ Check against the **figure source** (plotting scripts / `.tex` / `.tikz`), not j
 - **Reverse-reference cleanup**: whenever removing or renaming an algorithm, baseline, metric, or component, grep both `section/` and `fig/` (including plotting scripts) so stale in-figure labels (e.g., `Alg. 1`) do not linger.
 - **Causal attribution**: verify that the plotted comparison actually supports the stated cause.
 - **Two-column LaTeX & rebuild**: place `figure*[t]` ahead of its target subsection's page break if needed to keep it on the discussion page. When replacing a standalone PDF figure included via `\includegraphics`, force a rebuild (`latexmk -g`) because incremental builds may miss figure-only changes.
+- **Visual audit (figure + page)**: after compiling, visually inspect both the standalone rendered figure (checking overlap, crowding, and text density) and the affected full pages of the compiled paper PDF (checking page-level float clustering across adjacent pages).
 
 ## 4. Tables and algorithm blocks
 
