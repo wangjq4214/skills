@@ -23,6 +23,7 @@
         "./skills/grimoire-simplify",
         "./skills/grimoire-refactor",
         "./skills/grimoire-loop",
+        "./skills/grimoire-hotfix",
         "./skills/grimoire-debug",
         "./skills/grimoire-implement",
         "./skills/grimoire-test",

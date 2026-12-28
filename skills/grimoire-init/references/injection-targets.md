@@ -26,6 +26,7 @@ Explicit workflows (user-invoked only; do not auto-start):
 | --- | --- |
 | Fuzzy requirements, spec, or tickets | `grimoire-refine` |
 | Coordinated implementation, QA gates, or checkpoints | `grimoire-loop` |
+| Urgent bug fix, regression, or incident patch | `grimoire-hotfix` |
 | Subsystem or repo-wide structural refactor | `grimoire-refactor` |
 | Periodic cleanup of stale tracked `.grimoire/` docs | `grimoire-tidy` |
 | Routine bounded task or direct Q&A | Plain request (no orchestrator) |

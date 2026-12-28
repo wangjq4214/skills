@@ -32,7 +32,7 @@ Unlike flat prompt libraries that leave the model guessing when and how to apply
 
 | Suite | Skills | Focus |
 | --- | :---: | --- |
-| 🔮 **Grimoire** | 18 | End-to-end software engineering: refinement, specs, slicing, planning, debugging, implementation, QA, and repo-scale refactoring |
+| 🔮 **Grimoire** | 19 | End-to-end software engineering: refinement, specs, slicing, planning, debugging, implementation, QA, and repo-scale refactoring |
 | 📄 **Paper** | 4 | English academic paper lifecycle: research framing, manuscript drafting & LaTeX verification, conference figures/tables, and PC-style review & rebuttal |
 | 🧰 **Common** | 3 | Standalone daily utilities: Conventional Commits, agent retrospectives, and skill authoring/auditing |
 
@@ -94,11 +94,14 @@ Execution      grimoire-loop
   ├─ Simple / reversible  → implement → targeted verification → drift check
   └─ Complex / multi-step → plan → implement → test → review + check → assess ↺ → drift check / record
 
+Hotfix         grimoire-hotfix  → debug → map (blast radius) → minimal implement + test → review + check → drift check
+
 Health audit   grimoire-tidy    → periodic audit of stale ADRs, adr/INDEX.md, CONTEXT, and legacy docs
 ```
 
 - [grimoire-refine](./skills/grimoire-refine/SKILL.md) coordinates requirements discussion (`clarify`), passes candidate glossary/ADR items in the handoff (recording immediately only when explicitly requested), and optionally hands off to living `spec` / local `slice`.
 - [grimoire-loop](./skills/grimoire-loop/SKILL.md) accepts conversation, specs, tickets, or existing plans, creating a local plan in `.grimoire/plans/` only when sequencing, recovery, or explicit request justifies it, and ends with a lightweight knowledge drift check.
+- [grimoire-hotfix](./skills/grimoire-hotfix/SKILL.md) coordinates urgent incident and regression patches with causal diagnosis before edits, bounded blast-radius checks, minimal reversible diffs, and original-symptom verification.
 - [grimoire-tidy](./skills/grimoire-tidy/SKILL.md) performs periodic health audits on Git-tracked `.grimoire/` knowledge (stale/unanchored ADRs, `adr/INDEX.md` sync, bloated `CONTEXT.md`, legacy numbered specs/tracked tickets) without touching local untracked tickets/plans.
 - Narrower tasks can invoke specialist skills (`grimoire-debug`, `grimoire-implement`, `grimoire-test`, `grimoire-review`, `grimoire-check`) directly without starting a coordinator.
 
@@ -146,6 +149,7 @@ Invocation modes:
 | ✂️ **[grimoire-slice](./skills/grimoire-slice/SKILL.md)** | `🤖 Auto` | Design | Decompose requirements into local ephemeral value or enabling tickets |
 | 🗺️ **[grimoire-plan](./skills/grimoire-plan/SKILL.md)** | `🤖 Auto` | Delivery | Create revisable implementation plans when needed, standalone or within loop |
 | 🔄 **[grimoire-loop](./skills/grimoire-loop/SKILL.md)** | `👤 User` | Delivery | Coordinate implementation, risk-scaled QA, and post-change knowledge drift checks |
+| 🚑 **[grimoire-hotfix](./skills/grimoire-hotfix/SKILL.md)** | `👤 User` | Delivery | Coordinate urgent bug fixes with minimal blast radius, regression tests, and symptom verification |
 | 🐛 **[grimoire-debug](./skills/grimoire-debug/SKILL.md)** | `🤖 Auto` | Delivery | Reproduce and diagnose failures with adaptive depth and causal evidence |
 | ⚙️ **[grimoire-implement](./skills/grimoire-implement/SKILL.md)** | `🤖 Auto` | Delivery | Implement code from a clear plan, ticket, spec, or conversation |
 | 🧪 **[grimoire-test](./skills/grimoire-test/SKILL.md)** | `🤖 Auto` | QA | Write proportionate tests using appropriate structures and boundaries |
