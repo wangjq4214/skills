@@ -1,5 +1,11 @@
 # skills
 
+## 1.1.0
+
+### Minor Changes
+
+- Add `grimoire-help` as a pure natural-language router for the 9 Grimoire workflow orchestrators, and remove `disable-model-invocation` across the `grimoire-*` skill family so all Grimoire skills can be invoked automatically or routed through `grimoire-help`, with updated registries, bilingual READMEs, `grimoire-init` registration table, and static regression tests.
+
 ## 1.0.0
 
 ### Major Changes
