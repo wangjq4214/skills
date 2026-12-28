@@ -14,7 +14,7 @@
 
 ## 📦 Overview
 
-This repository is a curated collection of structured skills for AI agents — covering **software engineering workflows (Grimoire)**, **English academic paper authoring (Paper)**, and **everyday standalone utilities (Common)**.
+This repository is a curated collection of structured skills for AI agents — covering **software engineering workflows (Grimoire)**, **English academic paper authoring (Paper, tuned for CS systems venues)**, and **everyday standalone utilities (Common)**.
 
 Unlike flat prompt libraries that leave the model guessing when and how to apply instructions, every skill here follows five core principles:
 
@@ -33,7 +33,7 @@ Unlike flat prompt libraries that leave the model guessing when and how to apply
 | Suite | Skills | Focus |
 | --- | :---: | --- |
 | 🔮 **Grimoire** | 23 | End-to-end software engineering: refinement, specs, slicing, planning, debugging, implementation, QA, and repo-scale refactoring |
-| 📄 **Paper** | 4 | English academic paper lifecycle: research framing, manuscript drafting & LaTeX verification, conference figures/tables, and PC-style review & rebuttal |
+| 📄 **Paper** | 4 | English academic paper lifecycle (tuned for CS systems conferences): research framing, manuscript drafting & LaTeX verification, two-column conference figures/tables, and PC-style review & rebuttal |
 | 🧰 **Common** | 3 | Standalone daily utilities: Conventional Commits, agent retrospectives, and skill authoring/auditing |
 
 ### Install
@@ -128,7 +128,7 @@ map (evidence & navigation) → improve / simplify (multi-lens discovery)
 - Ownership boundaries, persistence schemas (`.grimoire/map/`, `.grimoire/refactor/<run-id>/`), and no-write/parallel-worktree rules are defined in [coordination-contract.md](./skills/grimoire-map/references/coordination-contract.md).
 - Refactoring optimizes comprehension and maintainability with no default LOC reduction target; numeric thresholds apply only when explicitly requested.
 
-### Academic Paper Lifecycle (`Paper`)
+### Academic Paper Lifecycle (`Paper`, CS Systems Focus)
 
 ```text
 paper-research  →  paper-write  +  paper-figure  →  paper-review

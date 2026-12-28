@@ -1,7 +1,8 @@
-# Shared Matplotlib style for systems conference papers (OSDI/SOSP/NSDI/EuroSys)
-# Usage: plt.style.use("styles/osdi.mplstyle")
-# Matches the print-safe palette from papers/reparto/fig/reparto-palette.tex
-# with crisp black bar/box edges and body-matched typography at 3.33in single-column width.
+# Two-column CS systems-conference Matplotlib baseline (OSDI/SOSP/NSDI/EuroSys/ASPLOS/MLSys)
+# Copy this file into the paper repository (e.g., styles/osdi.mplstyle) before calling:
+#   plt.style.use("styles/osdi.mplstyle")
+# Baseline figsize is 3.33in single-column width; override figure.figsize for
+# double-column wide panels (~7.0in) or adjust if the target conference template differs.
 
 figure.figsize: 3.33, 2.05
 figure.dpi: 300

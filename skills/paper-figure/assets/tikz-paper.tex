@@ -1,13 +1,14 @@
-% Shared TikZ palette and restrained academic systems-paper style
-% Usage in standalone TikZ figure: \input{../../../styles/tikz-paper.tex}
+% Shared TikZ palette and restrained academic paper style
+% Copy this file into the paper repository (e.g., styles/tikz-paper.tex) and load it
+% in the document preamble after loading tikz and xcolor: \input{styles/tikz-paper.tex}
+% Inherits the document's \sffamily so main-paper font rules stay intact (standalone
+% figures may optionally load \usepackage[condensed]{roboto} in their own preamble).
 % Design baseline:
 %   - Print-safe pastel fills + solid black borders (no nested translucent pill cards)
-%   - Readable sans-serif typography scaled 1:1 for single/double-column figures
+%   - Readable sans-serif typography scaled 1:1 for two-column single/double-column widths
 %   - No exclamation marks in labels
 
-\usepackage[condensed]{roboto}
-
-% Print-safe color palette (harmonized with reparto-palette.tex)
+% Print-safe color palette
 \definecolor{paperBlue}{HTML}{3882BD}
 \definecolor{paperBlueFill}{HTML}{C6E2F8}
 \definecolor{paperOrg}{HTML}{D8832A}

@@ -14,7 +14,7 @@
 
 ## 📦 简介
 
-本仓库是一套面向 AI Agent 的结构化技能合集，涵盖 **Grimoire 软件工程工作流**、**Paper 英文学术论文套件** 以及 **Common 通用工具**。
+本仓库是一套面向 AI Agent 的结构化技能合集，涵盖 **Grimoire 软件工程工作流**、**Paper 英文学术论文套件（面向计算机系统顶会优化）** 以及 **Common 通用工具**。
 
 与只按主题堆砌提示词的集合不同，这里的每个技能都遵循五条核心原则：
 
@@ -33,7 +33,7 @@
 | 套件 | 数量 | 定位 |
 | --- | :---: | --- |
 | 🔮 **Grimoire** | 23 | 端到端软件工程工作流：需求澄清、规格与拆分、规划、调试、实现、QA 与全仓重构 |
-| 📄 **Paper** | 4 | 英文学术论文全流程：研究问题与实验设计、正文撰写与 LaTeX 核验、顶会图表制作、PC 视角审稿与 Rebuttal |
+| 📄 **Paper** | 4 | 英文学术论文全流程（面向计算机系统顶会优化）：研究问题与实验设计、正文撰写与 LaTeX 核验、双栏顶会图表制作、PC 视角审稿与 Rebuttal |
 | 🧰 **Common** | 3 | 日常独立工具：Conventional Commit 提交规范、Agent 会话复盘与技能锻造/审查 |
 
 ### 安装
@@ -128,7 +128,7 @@ map（源码证据与导航）→ improve / simplify（多切面发现）
 - 数据归属边界、持久化结构（`.grimoire/map/`、`.grimoire/refactor/<run-id>/`）以及只读/并行 worktree 规则详见 [coordination-contract.md](./skills/grimoire-map/references/coordination-contract.md)。
 - 重构以降低理解与维护成本为目标，不设默认代码行数（LOC）缩减指标；仅在用户明确提出量化目标时才按约定执行。
 
-### 学术论文全流程（`Paper`）
+### 英文学术论文全流程（`Paper`，系统方向优化）
 
 ```text
 paper-research  →  paper-write  +  paper-figure  →  paper-review

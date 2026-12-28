@@ -37,7 +37,7 @@
     },
     {
       "name": "paper",
-      "description": "English academic paper research, writing, figure, and review skills",
+      "description": "English academic paper research, writing, figure, and review skills (tuned for CS systems conferences)",
       "source": "./",
       "strict": false,
       "skills": [
