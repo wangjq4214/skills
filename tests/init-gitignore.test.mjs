@@ -48,7 +48,7 @@ test('init registration block includes explicit-only workflow routing table cove
   assert.ok(block, 'canonical registration block missing');
   assert.match(block[1], /Explicit workflows \(user-invoked only; do not auto-start\)/);
   assert.match(block[1], /\| Need \| User-invoked workflow \|/);
-  for (const skill of ['grimoire-refine', 'grimoire-loop', 'grimoire-hotfix', 'grimoire-refactor', 'grimoire-tidy']) {
+  for (const skill of ['grimoire-refine', 'grimoire-loop', 'grimoire-hotfix', 'grimoire-ship', 'grimoire-refactor', 'grimoire-tidy']) {
     assert.ok(block[1].includes(`\`${skill}\``), skill);
   }
   assert.match(block[1], /Plain request \(no orchestrator\)/);

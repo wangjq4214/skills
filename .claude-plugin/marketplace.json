@@ -24,6 +24,7 @@
         "./skills/grimoire-refactor",
         "./skills/grimoire-loop",
         "./skills/grimoire-hotfix",
+        "./skills/grimoire-ship",
         "./skills/grimoire-debug",
         "./skills/grimoire-implement",
         "./skills/grimoire-test",
