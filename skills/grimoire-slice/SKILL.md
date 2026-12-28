@@ -9,7 +9,7 @@ Standalone invocation does not require refine or its handoff.
 
 Under `grimoire-refine`, require and follow its supplied knowledge boundary, permissions, and endpoint. Return gaps/results to the coordinator rather than settle new semantic choices or launch downstream work. Request a missing coordination contract; do not guess its location.
 
-# Establish input
+## Establish input
 
 Use an adequate current spec, or conversation requirements with clear outcomes, constraints, and acceptance. Reading a spec is not invoking its authoring skill; do not create one merely to satisfy a dependency.
 
@@ -21,7 +21,7 @@ Allocate the next unused numbered folder. Carry source paths or a concise conver
 
 Leave Git configuration (including ignore rules) and agent registration unchanged without separate explicit authorization. The default `.grimoire/.gitignore` allowlist excludes `.grimoire/ticket/` from Git as local ephemeral scaffolding. Do not modify ignore rules, stage, or commit tickets unless explicitly requested; if tracking is explicitly requested and ignore rules conflict, report the conflict rather than bypassing it.
 
-# Decompose
+## Decompose
 
 - Map every required outcome and affected surface across the set, not into every ticket.
 - Prefer vertical value slices, but allow component, migration, operational, documentation, and enabling work when independently verifiable. Split by value, risk, lifecycle, or testable contract, not mechanically by layer or context-window estimate.
@@ -32,7 +32,7 @@ Leave Git configuration (including ignore rules) and agent registration unchange
 
 Present outcomes, real dependencies, coordination risks, and recommended order. Within permission, write reversible drafts and invite edits; obtain confirmation before decomposition materially commits scope or sequencing.
 
-# Generate and validate
+## Generate and validate
 
 Read [relationship-file-template.md](./references/relationship-file-template.md) for the README and [vertical-slice-template.md](./references/vertical-slice-template.md) for `TNNNN-title.md` tickets. These are defaults, not mandatory empty sections.
 

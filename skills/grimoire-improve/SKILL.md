@@ -9,17 +9,14 @@ Under orchestration, the caller's execution contract takes precedence over this 
 
 ## Scope and discovery
 
-Default to audit mode. Implement only when authorized; comprehensive implementation already authorizes in-scope internal restructuring without per-finding approval. Preserve observable behavior and public contracts. Ask for material scope expansion, contract changes, or irreversible actions.
+Hard boundaries:
+- **Audit default & contract preservation:** Default to audit mode; implement only when authorized (comprehensive implementation covers in-scope internal restructuring without per-finding approval). Preserve observable behavior and public contracts; ask before material scope expansion, contract changes, or irreversible actions.
+- **Hotspots prioritize, never prove:** When no scope is specified, start discovery with recent Git change hotspots; otherwise keep history analysis within the requested scope. Combine user-reported pain points with scoped Git history (repeated edits, fixes, and modules changed together over a stated revision/time window; inspect representative diffs), discounting generated, formatting-only, and bulk-migration churn; use hotspots to order investigation, not as proof of defects or a substitute for requested coverage. If history is absent or shallow, state the limitation and prioritize user pain and source-level coupling.
+- **Minimal overhead & single source:** For structured handoffs or resumable persistence, reference `grimoire-map` inventory/relationships via [coordination contract v1](../grimoire-map/references/coordination-contract.md) instead of copying them into a ledger. Small tasks need no ledger; persistence remains permission-gated.
 
-When no scope is specified, start discovery with recent Git change hotspots; otherwise keep history analysis within the requested scope. Combine user-reported pain points with scoped Git history before deep inspection: look for repeated edits, fixes, and modules changed together over a stated revision/time window. Inspect representative diffs; discount generated, formatting-only, and bulk-migration churn. Use hotspots to order investigation, not as proof of defects or a substitute for requested coverage. If history is absent or shallow, state the limitation and prioritize user pain and source-level coupling.
+Read hotspot code, callers, configuration, state ownership, and tests, then expand through affected dependencies and remaining scope. For broad work, account for every in-scope first-party module. Record scope, source revision/dirty state, contracts, and baseline checks when implementing; verify optional map data against source. Search hits are not inspection; expose unread, excluded, and blocked regions. Only for a user-specified LOC target, follow [measurement.md](../grimoire-refactor/references/measurement.md) before edits; if unavailable, keep a fixed counter/scope including additions and moved code.
 
-Read hotspot code and relevant callers, configuration, state ownership, and tests, then expand through affected dependencies and remaining requested scope. Record scope, source revision/dirty state, contracts, and baseline checks when implementing. Optional map data accelerates navigation, not proof; verify source claims.
-
-Own structural findings, recommendations, and analysis coverage; map owns reusable source evidence and navigation. For broad work, account for every in-scope first-party module, but reference the map inventory and source relationships rather than copying them into an improvement ledger. Search hits are not inspection; expose unread, excluded, and blocked regions.
-
-For structured handoffs or resumable persistence, read the shared [coordination contract v1](../grimoire-map/references/coordination-contract.md). Publish owner analysis and check records; refactor references them rather than taking ownership. Standalone work may supply source evidence inline in the same format without requiring another skill. Small tasks need no ledger; persistence remains permission-gated.
-
-Use [dimensions.md](./references/dimensions.md) to examine within- and cross-module relationships. Capture root cause, affected contract, impact, confidence, cost, and consumers with source evidence; use the shared finding shape when exchanging records. Names, size, or implementation counts alone are not findings.
+Publish owner analysis and check records (`grimoire-refactor` references them rather than taking ownership); standalone work may inline source evidence. Use [dimensions.md](./references/dimensions.md) to examine within- and cross-module relationships, capturing root cause, affected contract, impact, confidence, cost, and consumers with source evidence. Names, size, or implementation counts alone are not findings.
 
 ## Design and execution
 
@@ -35,6 +32,6 @@ Run permitted affected checks and inspect contracts, lifecycle, errors, dependen
 
 For comprehensive implementation, rescan all modules and cross-module seams until no actionable structural work remains. Record retained/out-of-scope/blocked reasons. Refresh an existing map or flag affected data stale. Interruptions retain a next action and incomplete status.
 
-Report source snapshot, coverage, findings/dispositions, actual changes, checks/results, and remaining work in concise text or Markdown. Audit completion is separate from implementation acceptance; unread requested scope remains partial. Supplied LOC targets retain their fixed counter/scope and include additions/moved code. Distinguish aspirational shortfalls from unmet required gates.
+Report source snapshot, coverage, findings/dispositions, actual changes, checks/results, and remaining work in concise text or Markdown. Audit completion is separate from implementation acceptance; unread requested scope remains partial. Report user-specified LOC baseline/final/category totals and separate aspirational shortfalls from unmet required gates.
 
 Persist a report only when requested or supplied by the execution contract. For explicitly requested HTML, read [report-template.md](./references/report-template.md); read [mermaid-conventions.md](./references/mermaid-conventions.md) only when a diagram clarifies the finding.

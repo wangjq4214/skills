@@ -29,22 +29,69 @@ test('P1-2: grimoire-plan includes conditional State & invariants and Spike / Co
   assert.match(template, /## Spike \/ Compare/);
 });
 
-test('P1-3: loop, refactor, and simplify surface hard boundaries without duplicate or misrouted ledger rules', () => {
+test('P1-3: loop, refactor, tidy, and simplify surface hard boundaries without duplicate or misrouted ledger rules', () => {
   const loop = read('skills/grimoire-loop/SKILL.md');
   const recovery = read('skills/grimoire-loop/references/recovery.md');
+  const agentPrompts = read('skills/grimoire-loop/references/agent-prompts.md');
   const refactor = read('skills/grimoire-refactor/SKILL.md');
   const coordination = read('skills/grimoire-refactor/references/coordination.md');
+  const tidy = read('skills/grimoire-tidy/SKILL.md');
   const simplify = read('skills/grimoire-simplify/SKILL.md');
+  const refine = read('skills/grimoire-refine/SKILL.md');
+  const map = read('skills/grimoire-map/SKILL.md');
+  const improve = read('skills/grimoire-improve/SKILL.md');
+  const plan = read('skills/grimoire-plan/SKILL.md');
 
   assert.match(loop, /Hard boundaries:/);
+  assert.match(loop, /ticket dependencies/);
+  assert.match(loop, /Keep source intent and the contract across stages/);
+  assert.match(loop, /contract permits grouping/);
   assert.doesNotMatch(loop, /evidence ledger/);
   assert.doesNotMatch(recovery, /evidence ledger/);
+  assert.ok(existsSync(resolve(root, 'skills/grimoire-loop/references/joint-qa.md')));
+  assert.match(loop, /\(\.\/references\/joint-qa\.md\)/);
+  assert.match(agentPrompts, /\(\.\/joint-qa\.md\)/);
+  assert.doesNotMatch(agentPrompts, /Follow the joint path in \[\.\.\/SKILL\.md\]/);
 
   assert.match(refactor, /Hard boundaries:/);
+  assert.match(refactor, /never claim an unavailable skill ran/);
+  assert.match(refactor, /independently of review readiness/);
+  assert.match(refactor, /revisit cross-module effects/);
   assert.doesNotMatch(coordination, /one-line-per-event/);
+
+  assert.match(tidy, /Hard boundaries:/);
+  assert.match(tidy, /never follow or edit external symlinks/);
+  assert.match(tidy, /stable IDs/);
+  assert.match(tidy, /tests may preserve behavior without preserving intent/i);
 
   assert.match(simplify, /Hard boundaries:/);
   assert.equal(simplify.match(/need(?:s)? no ledger/gi)?.length ?? 0, 1);
+  assert.match(simplify, /\(\.\.\/grimoire-refactor\/references\/measurement\.md\)/);
+  assert.match(simplify, /unavailable checks remain unresolved, not passes/);
+  assert.match(simplify, /Blocked checks or interruption require (?:an )?incomplete status and a next action/);
+  assert.match(simplify, /preserve user work/);
+
+  assert.match(refine, /Hard boundaries:/);
+  assert.match(refine, /override standalone decision, assumption, and downstream-routing permissions/);
+  assert.match(refine, /unsupported claims keep the stage incomplete/i);
+  assert.ok(!existsSync(resolve(root, 'skills/grimoire-refine/references/artifact-boundary.md')));
+
+  assert.match(map, /\(\.\/references\/persistence\.md\)/);
+  assert.match(map, /invalidate changed claims/);
+  assert.match(map, /secrets/);
+  assert.match(map, /persisted index must resolve to valid shards/i);
+  assert.match(improve, /Hard boundaries:/);
+  assert.match(improve, /\(\.\.\/grimoire-refactor\/references\/measurement\.md\)/);
+  assert.match(improve, /repeated edits/);
+  assert.match(plan, /for multi-ticket decomposition, use grimoire-slice/);
+
+  assert.ok(Buffer.byteLength(loop, 'utf8') <= 8200, `grimoire-loop SKILL.md bytes: ${Buffer.byteLength(loop, 'utf8')}`);
+  assert.ok(Buffer.byteLength(refactor, 'utf8') <= 7200, `grimoire-refactor SKILL.md bytes: ${Buffer.byteLength(refactor, 'utf8')}`);
+  assert.ok(Buffer.byteLength(tidy, 'utf8') <= 7000, `grimoire-tidy SKILL.md bytes: ${Buffer.byteLength(tidy, 'utf8')}`);
+  assert.ok(Buffer.byteLength(simplify, 'utf8') <= 6800, `grimoire-simplify SKILL.md bytes: ${Buffer.byteLength(simplify, 'utf8')}`);
+  assert.ok(Buffer.byteLength(refine, 'utf8') <= 6200, `grimoire-refine SKILL.md bytes: ${Buffer.byteLength(refine, 'utf8')}`);
+  assert.ok(Buffer.byteLength(improve, 'utf8') <= 5800, `grimoire-improve SKILL.md bytes: ${Buffer.byteLength(improve, 'utf8')}`);
+  assert.ok(Buffer.byteLength(map, 'utf8') <= 5200, `grimoire-map SKILL.md bytes: ${Buffer.byteLength(map, 'utf8')}`);
 });
 
 test('P1-5: redline-evals.md links resolve and covers all 5 redline guardrails', () => {
@@ -63,7 +110,7 @@ test('RL-2 fixture: redline-refine starts with initialized .grimoire/ store and 
   const index = read('tests/fixtures/redline-refine/.grimoire/adr/INDEX.md');
   const input = read('tests/fixtures/redline-refine/SPEC_INPUT.md');
   assert.match(context, /### Account/);
-  assert.match(index, /\| ID \| Title \| Applies to \| Enforced by \|/);
+  assert.match(index, /\| ID \| Applies to \| Rule \|/);
   assert.match(input, /Grace Window/);
   assert.match(input, /idempotent by `invoiceId`/);
 });

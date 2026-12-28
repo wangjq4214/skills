@@ -1,4 +1,4 @@
-# Active Architecture Decision Records
+# Active ADRs
 
-| ID | Title | Applies to | Enforced by |
-| --- | --- | --- | --- |
+| ID | Applies to | Rule |
+| --- | --- | --- |

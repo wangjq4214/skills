@@ -3,13 +3,13 @@ name: grimoire-record
 description: Use when asked to record or update project terminology, domain constraints, or architectural decisions (ADRs), or to assess a proposed knowledge-recording batch. Not for ordinary task requirements, code-derivable module structure, or progress logs.
 ---
 
-# Persistence authorization
+## Persistence authorization
 
 A user request to record or update knowledge authorizes writes for that requested scope, subject to write restrictions; do not ask for redundant confirmation. A settled fact, a correction in conversation, or a candidate batch from `grimoire-refine`, `grimoire-loop`, or `grimoire-refactor` is not write authorization. A coordinator must pass through the user's recording authorization and scope, not infer it from invoking a workflow or selecting spec/ticket output.
 
 Without that authorization, return qualifying candidates as unpersisted, pending approval. Do not create or modify knowledge-store files. Apply the recording procedures below only to authorized updates.
 
-# What to record
+## What to record
 
 Write only `.grimoire/CONTEXT.md`, its indexed `CONTEXT-[domain].md` files, `adr/NNNN-title.md`, and `adr/INDEX.md`. Do not bootstrap the store, interview the user, or write specs/tickets.
 
@@ -21,13 +21,13 @@ Before qualifying writes, verify a knowledge store exists: an artifact-only `.gr
 
 Under a coordinator (`grimoire-refine`, `grimoire-loop`, or `grimoire-refactor`), process the supplied authorized qualifying batch and return the completion report below. Reuse relevant reads unless sources changed or conflicts require rechecking. Do not independently settle decisions or launch clarification.
 
-# Glossary and domain constraints
+## Glossary and domain constraints
 
 Read `CONTEXT.md` and relevant indexed files. Match by name and synonym; reuse matching entries and update changed definitions or constraints rather than append duplicates.
 
 Use the glossary shape (`### Term`, `Definition`, optional `Synonyms`, optional `Constraints`); read [context-template.md](./references/context-template.md) when splitting domains or updating `## Domain Index`. Split files only when domain grouping or navigation benefits; move rather than duplicate entries, index every domain file in `CONTEXT.md`, and update index counts after edits or moves. Corrections, merges, deprecation, and removal are allowed; summarize destructive changes.
 
-# Architectural decisions
+## Architectural decisions
 
 Apply a high ADR bar: record only cross-module commitments, high switching-cost choices, external/policy constraints, or meaningful rejected alternatives that code and Git history alone would not preserve. Leave local single-file or single-module choices to commit messages or brief `Why` comments. When a constraint can be enforced by tests, types, or linters, prefer encoding it there and link that enforcement in the ADR.
 
@@ -39,7 +39,7 @@ Preserve decision history and keep `adr/INDEX.md` synced to `Active` ADRs only:
 - Merge duplicates under one canonical record, mark others `Superseded` with links, and update `adr/INDEX.md`.
 - Delete only records created in error with no historical value; summarize deletion when future readers need it.
 
-# Completion
+## Completion
 
 Read back entries or inspect diffs. Qualifying knowledge is recorded or has a concrete skip/block reason; `CONTEXT.md` entries and domain indexes remain consistent, ADR anchors (`Applies to`, `Enforced by`, `Revisit when`), history links, and `adr/INDEX.md` are valid, and only authorized knowledge-store paths changed.
 

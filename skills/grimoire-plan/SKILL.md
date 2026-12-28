@@ -1,6 +1,6 @@
 ---
 name: grimoire-plan
-description: Use when asked to plan how to implement a change or revise an existing implementation approach, including steps, affected code, dependencies, and verification. For required behavior and acceptance criteria, use grimoire-spec.
+description: Use when asked to plan how to implement a change or revise an existing implementation approach, including steps, affected code, dependencies, and verification. For required behavior and acceptance criteria, use grimoire-spec; for multi-ticket decomposition, use grimoire-slice.
 ---
 
 Plan the implementation approach; do not implement production code or treat a saved plan as implementation authorization.

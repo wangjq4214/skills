@@ -9,7 +9,7 @@ Standalone invocation does not require refine or its handoff.
 
 Under `grimoire-refine`, require and follow its supplied knowledge boundary, permissions, and endpoint. Return gaps/results to the coordinator; do not resolve new semantic choices or choose downstream workflows. If the coordination contract is absent, request it rather than guess its location.
 
-# Build the contract
+## Build the contract
 
 - When saving a requested spec, create `.grimoire/spec/` and missing parents unless writes are restricted; no separate initialization approval is needed. Do not require `grimoire-init` or create unrelated directories or knowledge files; use init only when establishing the CONTEXT/ADR system is requested. A path/type conflict or denied write blocks persistence, not permission to replace existing content.
 - Default to capability- or domain-named living specs (`<capability>.md`) and update the relevant file in place as behavior evolves rather than stacking numbered delta files. Allocate unused `NNNN-title-with-dashes.md` names only when an independent reviewable proposal or migration spec is needed; do not overwrite unrelated specs.
@@ -20,7 +20,7 @@ Under `grimoire-refine`, require and follow its supplied knowledge boundary, per
 - Use [spec-template.md](./references/spec-template.md) for drafting. Include outcomes, the solution, representative input-to-outcome verification, material choices and their sources, and meaningful exclusions. Add further test guidance or future evolution only when justified; omit empty sections without omission boilerplate.
 - Split specs only for genuinely independent capabilities, lifecycles, or approval paths. Make acceptance observable; do not invent thresholds or excluded scope to fill a template.
 
-# Write and verify
+## Write and verify
 
 Present material choices, assumptions, seams, and exclusions. Write reversible drafts within permission; require approval before consequential split/merge, scope change, ADR conflict resolution, or irreversible commitment. Revise affected sections after feedback.
 
