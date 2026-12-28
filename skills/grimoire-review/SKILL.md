@@ -23,7 +23,7 @@ Before classifying a suspected defect, establish its triggering conditions and s
 - **suggestion** — a valid optional improvement with concrete benefit.
 - **praise** — a specific good decision worth retaining, not obligatory filler.
 
-Attach confidence separately. A failed command alone does not prove a product defect: distinguish environment/tooling prerequisites, baseline failures, and failures attributable to the change. Resolve uncertainty with authorized inspection/execution where practical; never promote uncertainty to blocking merely to be safe. Use [severity-guide.md](./references/severity-guide.md) when classification is unclear.
+Attach confidence separately. A failed command alone does not prove a product defect: distinguish environment/tooling prerequisites, baseline failures, and failures attributable to the change. Resolve uncertainty with authorized inspection/execution where practical; never promote uncertainty to blocking merely to be safe. When command execution is authorized and a potential `blocking` defect remains inconclusive after static inspection, prefer a minimal side-effect-free one-shot read-only probe (e.g., stdin or `-e`, with no project writes, caches, snapshots, build output, or external side effects) to confirm or refute the trigger before leaving it as `needs-verification`, and report the exact command and observed output. Use [severity-guide.md](./references/severity-guide.md) when classification is unclear.
 
 ## Findings and coverage
 

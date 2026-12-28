@@ -19,6 +19,16 @@ This project maintains shared knowledge at `.grimoire/`:
 - `spec/` — living capability/domain specifications
 
 Consult `adr/INDEX.md` and relevant grimoire files before making design decisions that affect project concepts, architecture, or requirements.
+
+Explicit workflows (user-invoked only; do not auto-start):
+
+| Need | User-invoked workflow |
+| --- | --- |
+| Fuzzy requirements, spec, or tickets | `grimoire-refine` |
+| Coordinated implementation, QA gates, or checkpoints | `grimoire-loop` |
+| Subsystem or repo-wide structural refactor | `grimoire-refactor` |
+| Periodic cleanup of stale tracked `.grimoire/` docs | `grimoire-tidy` |
+| Routine bounded task or direct Q&A | Plain request (no orchestrator) |
 <!-- GRIMOIRE:END -->
 ```
 

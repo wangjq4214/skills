@@ -19,6 +19,13 @@ State the intended outcome, scope, and central implementation approach.
 
 Link source artifacts or summarize the conversation contract. State scope, constraints, and material acceptance criteria, with each criterion mapped to an implementation step or verification check.
 
+## State & invariants
+
+Include only when the task introduces or changes non-trivial state, lifecycle transitions, or shared mutable data.
+
+- **Data shape & single owner:** Core representation and authoritative owner.
+- **Legal transitions & invariants:** Allowed state changes and invariants steps must preserve.
+
 ## Design impact
 
 ### Boundary or symbol name
@@ -33,6 +40,13 @@ Link source artifacts or summarize the conversation contract. State scope, const
 
 - Decision and rationale.
 - Material uncertainty or assumption that implementation must verify.
+
+## Spike / Compare
+
+Include only for high-uncertainty choices that static reading cannot settle.
+
+- **Options & decision criterion:** 2–3 concrete alternatives and what settles the choice.
+- **Disposable check & boundary:** Isolated probe (scheduled as a gated pre-implementation check during read-only planning) and cleanup boundary.
 
 ## Relationship diagram
 

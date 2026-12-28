@@ -8,13 +8,17 @@ Own only cross-stage coordination and final acceptance. Map owns navigation and 
 
 ## Execution contract
 
-Before any writes, establish scope, analyze/implement mode, allowed write paths, persistence, permitted checks, and reporting. Match discovery to the task: function plus necessary callers/contracts/tests; module internals plus adjacent dependencies/consumers; full specified subsystem plus external seams; or every first-party module and cross-module seam for deep whole-repository work. Expand reads for affected contracts or uncertain reachability, not unrelated cleanup. Pass the selected scan scope to every child skill. Audit requests do not authorize code changes. Explicit no-write requests use in-memory observations and inline reports: create no map, ledger, or report files. Pass these restrictions to every child skill; standalone defaults cannot restore excluded work.
+Before any writes, establish scope, analyze/implement mode, allowed write paths, persistence, permitted checks, and reporting. Match discovery to the task: function plus necessary callers/contracts/tests; module internals plus adjacent dependencies/consumers; full specified subsystem plus external seams; or every first-party module and cross-module seam for deep whole-repository work. Expand reads for affected contracts or uncertain reachability, not unrelated cleanup. Pass the selected scan scope to every child skill. Multi-agent execution is optional (requiring host/user permission); serial execution retains the same coverage and verification.
 
-Comprehensive implementation authorization covers reversible in-scope internal rewrites without per-batch approval. Preserve observable behavior and public contracts; ask only for material scope expansion, contract changes, or irreversible actions. Multi-agent execution is optional and requires host/user permission. Serial execution retains the same coverage and verification.
+Hard boundaries:
+- **Write & persistence limits:** Audit requests do not authorize code changes; explicit no-write requests use in-memory observations and inline reports: create no map, ledger, or report files. Pass these restrictions to every child skill; standalone defaults cannot restore excluded work.
+- **Behavior & contract preservation:** Comprehensive implementation authorization covers reversible in-scope internal rewrites without per-batch approval. Preserve observable behavior and public contracts; ask only for material scope expansion, contract changes, or irreversible actions.
+- **Understanding cost over LOC:** Optimize understanding cost; there is no default LOC reduction target. Use LOC as a target only when the user explicitly requests a quantified compression goal. Only an explicitly required numeric threshold is a hard gate; targets are global, never per-worker quotas.
+- **Integrated acceptance only:** Inspect actual diffs and run affected checks plus `grimoire-review` and `grimoire-check` on the combined tree; conflict-free merging and worker summaries do not establish acceptance.
 
 ## 1. Establish baseline
 
-Use map to establish the scoped baseline source reference before publishing run state; record user changes to preserve, baseline check references, and acceptance criteria. Optimize understanding cost; there is no default LOC reduction target. Use LOC as a target only when the user explicitly requests a quantified compression goal. Only an explicitly required numeric threshold is a hard gate; targets are global, never worker quotas.
+Use map to establish the scoped baseline source reference before publishing run state; record user changes to preserve, baseline check references, and acceptance criteria.
 
 Use [measurement.md](./references/measurement.md) when evaluating a user-specified LOC target; otherwise use relevant structural evidence without requiring a LOC baseline. Separate user targets' aspirational/required status from behavior and structural gates.
 
@@ -32,7 +36,7 @@ Link duplicate owner findings by root cause and affected contract; retain their 
 
 Use `grimoire-improve` for responsibility/boundary changes, `grimoire-simplify` for reduction, and `grimoire-test` for baseline characterization before risky rewrites and changed-risk tests. Pass the coordination handoff; workers cannot expand write scope or redefine shared contracts.
 
-Follow the coordination reference for dirty-source snapshots, isolated writers, branch preservation, and dependency-ordered integration. Inspect actual diffs and rerun affected checks on the combined tree; conflict-free merging and worker summaries do not establish acceptance. Refresh dependent work against the integration base. Repair or selectively undo regressions without discarding user work.
+Follow the coordination reference for dirty-source snapshots, isolated writers, branch preservation, and dependency-ordered integration. Refresh dependent work against the integration base, and repair or selectively undo regressions without discarding user work.
 
 ## 4. Verify and converge
 

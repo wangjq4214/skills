@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -40,4 +40,16 @@ test('init allowlist stages only shared durable Markdown knowledge and preserves
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('init registration block includes explicit-only workflow routing table covering tidy and routine tasks', () => {
+  const source = readFileSync(new URL('../skills/grimoire-init/references/injection-targets.md', import.meta.url), 'utf8');
+  const block = source.match(/<!-- GRIMOIRE:START -->([\s\S]*?)<!-- GRIMOIRE:END -->/);
+  assert.ok(block, 'canonical registration block missing');
+  assert.match(block[1], /Explicit workflows \(user-invoked only; do not auto-start\)/);
+  assert.match(block[1], /\| Need \| User-invoked workflow \|/);
+  for (const skill of ['grimoire-refine', 'grimoire-loop', 'grimoire-refactor', 'grimoire-tidy']) {
+    assert.ok(block[1].includes(`\`${skill}\``), skill);
+  }
+  assert.match(block[1], /Plain request \(no orchestrator\)/);
 });

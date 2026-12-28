@@ -25,10 +25,12 @@ Read relevant repository code, integration surfaces, available domain knowledge,
 
 Describe:
 - Source intent, material acceptance criteria, constraints, and scope.
+- State and invariants (only when the task introduces or changes non-trivial state, lifecycle transitions, or shared mutable data): data shape, single authoritative state owner, legal transitions, and invariants that steps must preserve.
 - Coherent implementation steps ordered by real dependencies, each with an observable outcome or verification method. Name files/symbols when known, otherwise the discovery point.
 - Material boundary changes: responsibility, location, dependencies, rationale, and meaningful alternatives. Predicted types/files are hypotheses, not acceptance criteria.
 - Credible edge cases, expected behavior, and their owning step or check.
 - Verification appropriate to behavior and risk. Distinguish proposed methods from authorized execution and unavailable/excluded evidence.
+- When static reading cannot settle a high-uncertainty design choice, include a Spike / Compare section: compare 2–3 concrete options with explicit decision criteria, and if a disposable probe is needed, keep it isolated from production code, respect current write/execution restrictions (in read-only planning, schedule it as a gated pre-implementation check), and state its discard/cleanup boundary.
 
 Keep detail proportional. Coupled changes may land atomically; do not force type-by-type sequencing. Use pseudocode only for non-trivial logic and diagrams only for non-obvious relationships. For a consequential boundary decision, consult [design-principles.md](./references/design-principles.md); for uncertain edge-case selection, [edge-case-guide.md](./references/edge-case-guide.md).
 
