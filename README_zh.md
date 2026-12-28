@@ -32,7 +32,7 @@
 
 | 套件 | 数量 | 定位 |
 | --- | :---: | --- |
-| 🔮 **Grimoire** | 20 | 端到端软件工程工作流：需求澄清、规格与拆分、规划、调试、实现、QA 与全仓重构 |
+| 🔮 **Grimoire** | 21 | 端到端软件工程工作流：需求澄清、规格与拆分、规划、调试、实现、QA 与全仓重构 |
 | 📄 **Paper** | 4 | 英文学术论文全流程：研究问题与实验设计、正文撰写与 LaTeX 核验、顶会图表制作、PC 视角审稿与 Rebuttal |
 | 🧰 **Common** | 3 | 日常独立工具：Conventional Commit 提交规范、Agent 会话复盘与技能锻造/审查 |
 
@@ -86,6 +86,8 @@ pnpx skills@latest add wangjq4214/skills --skill commit retro skill-forge
 根据任务风险选择最小充分路径：
 
 ```text
+事前评估       grimoire-assess  → clarify → map（爆炸半径）→ improve + review（只读预审）→ go/no-go 建议
+
 需求讨论       grimoire-refine  →  clarify（候选用语与架构决策随 handoff 传递）
   ├─ 简单任务        → 澄清结果交接 → 建议使用 grimoire-loop
   └─ 需契约／拆分    → 按需选择领域活 spec / 本地临时 slice → 建议使用 grimoire-loop
@@ -101,6 +103,7 @@ pnpx skills@latest add wangjq4214/skills --skill commit retro skill-forge
 健康审计       grimoire-tidy    → 定期审计过时 ADR、adr/INDEX.md 同步、CONTEXT 冗余与历史遗留文档
 ```
 
+- [grimoire-assess](./skills/grimoire-assess/SKILL.md) 在改代码前以只读方式评估高风险变更：串联爆炸半径、结构与兼容性/回滚风险，并给出可执行性结论。
 - [grimoire-refine](./skills/grimoire-refine/SKILL.md) 协调需求讨论（`clarify`），默认将候选术语与决策带入 handoff 留待实现后蒸馏（仅在明确要求时当场 `record`），按需交接领域活 `spec` / 本地 `slice`。
 - [grimoire-loop](./skills/grimoire-loop/SKILL.md) 可直接接收对话、规格、工单或已有计划，仅在排序、恢复、协作或用户要求时在本地 `.grimoire/plans/` 落盘计划，并在收尾执行轻量知识漂移检查。
 - [grimoire-hotfix](./skills/grimoire-hotfix/SKILL.md) 编排紧急故障与回归修复：先取因果证据再改代码，只读排查局部爆炸半径，保持最小可回滚补丁并复测原触发症状。
@@ -146,6 +149,7 @@ paper-research  →  paper-write  +  paper-figure  →  paper-review
 | 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `👤 用户调用` | 初始化 | 按需初始化 `.grimoire/` 长期知识库（`CONTEXT`、`adr/`、`spec/`）与 Agent 注册 |
 | 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `👤 用户调用` | 维护 | 定期审计已入 Git 的过时 ADR、`adr/INDEX.md`、`CONTEXT` 与历史遗留文档 |
 | 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `👤 用户调用` | 需求设计 | 协调澄清、候选知识交接、领域活规格、本地临时工单与执行交接 |
+| 🧭 **[grimoire-assess](./skills/grimoire-assess/SKILL.md)** | `👤 用户调用` | 需求设计 | 改前只读高风险变更评估：爆炸半径、结构与回滚风险预审及决策建议 |
 | 🔍 **[grimoire-clarify](./skills/grimoire-clarify/SKILL.md)** | `🤖 自动调用` | 需求设计 | 只解决会阻塞行动的关键歧义 |
 | 🧠 **[grimoire-record](./skills/grimoire-record/SKILL.md)** | `🤖 自动调用` | 需求设计 | 维护项目术语表、非显式约束、带代码锚点的 ADR 与 `adr/INDEX.md` |
 | 📝 **[grimoire-spec](./skills/grimoire-spec/SKILL.md)** | `🤖 自动调用` | 需求设计 | 维护按能力/领域组织的活规格与可验证验收标准 |

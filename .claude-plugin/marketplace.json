@@ -15,6 +15,7 @@
         "./skills/grimoire-clarify",
         "./skills/grimoire-record",
         "./skills/grimoire-refine",
+        "./skills/grimoire-assess",
         "./skills/grimoire-spec",
         "./skills/grimoire-plan",
         "./skills/grimoire-slice",

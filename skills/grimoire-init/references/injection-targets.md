@@ -25,6 +25,7 @@ Explicit workflows (user-invoked only; do not auto-start):
 | Need | User-invoked workflow |
 | --- | --- |
 | Fuzzy requirements, spec, or tickets | `grimoire-refine` |
+| High-risk change impact, blast radius, or go/no-go review | `grimoire-assess` |
 | Coordinated implementation, QA gates, or checkpoints | `grimoire-loop` |
 | Urgent bug fix, regression, or incident patch | `grimoire-hotfix` |
 | Pre-commit/PR self-check, diff cleanup, and handoff summary | `grimoire-ship` |
