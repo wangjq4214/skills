@@ -86,20 +86,20 @@ Use paper-review to critique our introduction as a conference PC reviewer.
 Choose the smallest path that fits the risk:
 
 ```text
-Discussion     grimoire-refine  →  clarify + turn-batched durable record
+Discussion     grimoire-refine  →  clarify (+ candidate glossary/ADR in handoff)
   ├─ Simple task          → settled handoff → recommend grimoire-loop
-  └─ Contract / multi-step → optional grimoire-spec / grimoire-slice → recommend grimoire-loop
+  └─ Contract / multi-step → optional living grimoire-spec / local grimoire-slice → recommend grimoire-loop
 
 Execution      grimoire-loop
-  ├─ Simple / reversible  → implement → targeted verification
-  └─ Complex / multi-step → plan → implement → test → review + check → assess ↺
+  ├─ Simple / reversible  → implement → targeted verification → drift check
+  └─ Complex / multi-step → plan → implement → test → review + check → assess ↺ → drift check / record
 
-Cleanup        grimoire-tidy    → consolidate durable knowledge, retire redundant specs/tickets
+Health audit   grimoire-tidy    → periodic audit of stale ADRs, adr/INDEX.md, CONTEXT, and legacy docs
 ```
 
-- [grimoire-refine](./skills/grimoire-refine/SKILL.md) coordinates requirements discussion (`clarify`), persists only lasting project knowledge (`record`), and optionally hands off to `spec` / `slice`.
-- [grimoire-loop](./skills/grimoire-loop/SKILL.md) accepts conversation, specs, tickets, or existing plans, creating a plan in `.grimoire/plans/` only when sequencing, recovery, or explicit request justifies it.
-- [grimoire-tidy](./skills/grimoire-tidy/SKILL.md) retires redundant documents only after still-relevant requirements and active continuity are verified.
+- [grimoire-refine](./skills/grimoire-refine/SKILL.md) coordinates requirements discussion (`clarify`), passes candidate glossary/ADR items in the handoff (recording immediately only when explicitly requested), and optionally hands off to living `spec` / local `slice`.
+- [grimoire-loop](./skills/grimoire-loop/SKILL.md) accepts conversation, specs, tickets, or existing plans, creating a local plan in `.grimoire/plans/` only when sequencing, recovery, or explicit request justifies it, and ends with a lightweight knowledge drift check.
+- [grimoire-tidy](./skills/grimoire-tidy/SKILL.md) performs periodic health audits on Git-tracked `.grimoire/` knowledge (stale/unanchored ADRs, `adr/INDEX.md` sync, bloated `CONTEXT.md`, legacy numbered specs/tracked tickets) without touching local untracked tickets/plans.
 - Narrower tasks can invoke specialist skills (`grimoire-debug`, `grimoire-implement`, `grimoire-test`, `grimoire-review`, `grimoire-check`) directly without starting a coordinator.
 
 ### Repository-Scale Refactoring (`Grimoire`)
@@ -137,15 +137,15 @@ Invocation modes:
 
 | Skill | Mode | Area | Description |
 | --- | :---: | --- | --- |
-| 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `👤 User` | Setup | Bootstrap optional `.grimoire/` project knowledge store and agent registration |
-| 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `👤 User` | Maintenance | Consolidate durable knowledge and retire redundant specs/tickets safely |
-| 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `👤 User` | Design | Coordinate clarification, context recording, specs, tickets, and execution handoff |
+| 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `👤 User` | Setup | Bootstrap `.grimoire/` durable knowledge store (`CONTEXT`, `adr/`, `spec/`) and agent registration |
+| 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `👤 User` | Maintenance | Periodic health audit of Git-tracked ADRs, `adr/INDEX.md`, `CONTEXT`, and legacy docs |
+| 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `👤 User` | Design | Coordinate clarification, candidate knowledge handoff, living specs, local tickets, and loop handoff |
 | 🔍 **[grimoire-clarify](./skills/grimoire-clarify/SKILL.md)** | `🤖 Auto` | Design | Resolve only material blocking ambiguity |
-| 🧠 **[grimoire-record](./skills/grimoire-record/SKILL.md)** | `🤖 Auto` | Design | Maintain durable project terminology, domain context, and ADRs |
-| 📝 **[grimoire-spec](./skills/grimoire-spec/SKILL.md)** | `🤖 Auto` | Design | Produce proportionate requirements specs and observable acceptance criteria |
-| ✂️ **[grimoire-slice](./skills/grimoire-slice/SKILL.md)** | `🤖 Auto` | Design | Decompose requirements into coherent value or enabling tickets |
+| 🧠 **[grimoire-record](./skills/grimoire-record/SKILL.md)** | `🤖 Auto` | Design | Maintain project glossary, non-obvious constraints, anchored ADRs, and `adr/INDEX.md` |
+| 📝 **[grimoire-spec](./skills/grimoire-spec/SKILL.md)** | `🤖 Auto` | Design | Maintain living capability specs and observable acceptance criteria |
+| ✂️ **[grimoire-slice](./skills/grimoire-slice/SKILL.md)** | `🤖 Auto` | Design | Decompose requirements into local ephemeral value or enabling tickets |
 | 🗺️ **[grimoire-plan](./skills/grimoire-plan/SKILL.md)** | `🤖 Auto` | Delivery | Create revisable implementation plans when needed, standalone or within loop |
-| 🔄 **[grimoire-loop](./skills/grimoire-loop/SKILL.md)** | `👤 User` | Delivery | Coordinate implementation and risk-scaled QA; plan only when useful or requested |
+| 🔄 **[grimoire-loop](./skills/grimoire-loop/SKILL.md)** | `👤 User` | Delivery | Coordinate implementation, risk-scaled QA, and post-change knowledge drift checks |
 | 🐛 **[grimoire-debug](./skills/grimoire-debug/SKILL.md)** | `🤖 Auto` | Delivery | Reproduce and diagnose failures with adaptive depth and causal evidence |
 | ⚙️ **[grimoire-implement](./skills/grimoire-implement/SKILL.md)** | `🤖 Auto` | Delivery | Implement code from a clear plan, ticket, spec, or conversation |
 | 🧪 **[grimoire-test](./skills/grimoire-test/SKILL.md)** | `🤖 Auto` | QA | Write proportionate tests using appropriate structures and boundaries |

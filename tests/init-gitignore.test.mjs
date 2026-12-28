@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 
 // Exercise the actual template with Git, not a reimplementation of ignore matching.
-test('init allowlist stages only shared Markdown knowledge and preserves local files', () => {
+test('init allowlist stages only shared durable Markdown knowledge and preserves local ephemeral workspaces', () => {
   const root = mkdtempSync(join(tmpdir(), 'grimoire-ignore-'));
   const git = (...args) => execFileSync('git', ['-c', 'core.excludesFile=', ...args], {
     cwd: root, encoding: 'utf8',
@@ -14,12 +14,13 @@ test('init allowlist stages only shared Markdown knowledge and preserves local f
   try {
     git('init', '--quiet');
     const allowed = ['.gitignore', 'CONTEXT.md', 'CONTEXT-billing.md',
-      'adr/0001-choice.md', 'spec/feature.md', 'ticket/task.md',
-      'adr/domain/nested.md', 'spec/domain/nested.md', 'ticket/domain/nested.md'];
+      'adr/INDEX.md', 'adr/0001-choice.md', 'spec/billing.md',
+      'adr/domain/nested.md', 'spec/domain/nested.md'];
     const ignored = ['notes.md', 'CONTEXT.txt', 'CONTEXT-billing.json', '.env',
-      'map/index.md', 'refactor/plan.md', 'other/CONTEXT.md',
-      'adr/data.json', 'spec/domain/data.yaml', 'ticket/domain/output.txt',
-      'adr/domain/.gitignore', 'spec/feature.md.bak'];
+      'ticket/task.md', 'ticket/domain/nested.md', 'ticket/domain/output.txt',
+      'plans/0001-plan.md', 'map/index.md', 'refactor/plan.md', 'other/CONTEXT.md',
+      'adr/data.json', 'spec/domain/data.yaml',
+      'adr/domain/.gitignore', 'spec/billing.md.bak'];
     for (const file of [...allowed, ...ignored]) {
       const target = join(root, '.grimoire', file);
       mkdirSync(dirname(target), { recursive: true });

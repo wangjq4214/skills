@@ -1,4 +1,4 @@
-# Keep only shared Markdown knowledge and this policy in Git.
+# Keep only shared durable Markdown knowledge and this policy in Git.
 *
 !/.gitignore
 !/CONTEXT.md
@@ -9,6 +9,3 @@
 !/spec/
 !/spec/**/
 !/spec/**/*.md
-!/ticket/
-!/ticket/**/
-!/ticket/**/*.md

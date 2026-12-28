@@ -37,6 +37,7 @@ Load each selected skill before its work, inline or delegated. A separate agent 
 | Test design, authoring, execution, diagnosis | `grimoire-test` |
 | Code risks and regressions | `grimoire-review` |
 | Intent, acceptance, artifact alignment | `grimoire-check` |
+| Post-change ADR/glossary recording (when authorized) | `grimoire-record` |
 
 For selected planning, reuse/revise adequate plans. Persist before production edits by default only on this route; create only the plan directory, not init, registration, or Git changes. If persistence is disabled, pass the approach in conversation; if planning is disabled, use the original source. Report required saves that fail; plan revisions must preserve acceptance criteria.
 
@@ -65,6 +66,8 @@ Read references only for the selected situation:
 Each enabled gate returns results or explicit evidence gaps. Separate confirmed blockers, advisory findings, praise, and **needs-verification**. Blocking findings require demonstrated incorrect behavior, security exposure, data loss, regression, violated criteria, or concrete architectural breakage. A failed command alone does not prove a product defect: distinguish baseline failures, missing prerequisites, and change-induced failures.
 
 Reuse evidence only while source, dependencies, and environment remain applicable. After any writes—including tests, fixes, integration, or formatting—refresh affected enabled checks over the combined result or disclose uncertainty. Do not rerun unaffected checks or silently enable excluded ones.
+
+**Knowledge drift check:** before closing, skip with zero overhead when no files changed, the run is read-only/review-only, the check is excluded, or `.grimoire/adr/INDEX.md` and relevant living specs in `.grimoire/spec/` do not exist or match. When changed paths touch an Active ADR's `Applies to` scope or a capability spec contract—or a landed cross-module decision/glossary term needs recording—invoke `grimoire-record` (passing through the user's recording authorization and scope) or update the living spec only when write and recording permissions authorize it; otherwise report 1–3 concise candidates without modifying `.grimoire/` knowledge files (omit non-blocking candidates when reporting is disabled).
 
 End when authorized work is complete or a concrete stopping reason exists. When reporting is enabled, briefly give the chosen path and why planning was used or omitted, plan path/context if any, completed/omitted stages, evidence, findings, and remaining work/risks:
 - **clean:** enabled work complete, selected gates establish the result with no confirmed blockers, and all required evidence is available—not acceptance of disabled checks.

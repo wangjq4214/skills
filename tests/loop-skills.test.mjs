@@ -68,16 +68,25 @@ test('missing evidence and command failures do not establish product defects', (
 
 test('artifact transitions preserve history and distinguish pending verification', () => {
   const source = reference('check', 'status-transitions');
-  assert.match(source, /supersession or approved retirement before implementation progress/);
+  assert.match(source, /supersession or approved retirement before compliance checks/);
   assert.match(source, /cannot reactivate a retired decision/);
   assert.match(source, /backward implementation-status transition only when current evidence demonstrates a regression or approved scope change/);
-  assert.match(source, /Implementation complete; identified required verification remains pending.*Testing/);
-  assert.match(source, /all required verification satisfied.*Completed/);
-  assert.match(source, /Excluded or unavailable required checks do not justify/);
+  assert.match(source, /ADRs use three lifecycle statuses—`Active`, `Superseded`, and `Deprecated`—and do not track implementation progress/);
+  assert.match(source, /Existing `Superseded` ADR, old implementation still present → keep `Superseded`/);
+  assert.match(source, /Existing `Active` ADR, runtime inaccessible and no demonstrated violation → unchanged, needs-verification/);
   assert.match(skill('check'), /Standalone, remain read-only: report findings without changing Spec, Ticket, or other artifact statuses/);
   assert.match(skill('check'), /Update statuses only with explicit user authorization or permission from the caller's execution contract/);
   assert.match(skill('check'), /evidence alone is not write permission/);
   assert.match(skill('check'), /Change only authorized status fields supported by evidence/);
+});
+
+test('loop runs a lightweight post-implementation knowledge drift check within authorization', () => {
+  const source = skill('loop');
+  assert.match(source, /\*\*Knowledge drift check:\*\* before closing/);
+  assert.match(source, /\.grimoire\/adr\/INDEX\.md/);
+  assert.match(source, /skip with zero overhead when no files changed, the run is read-only\/review-only, the check is excluded, or `\.grimoire\/adr\/INDEX\.md` and relevant living specs in `\.grimoire\/spec\/` do not exist or match/);
+  assert.match(source, /invoke `grimoire-record` \(passing through the user's recording authorization and scope\) or update the living spec only when write and recording permissions authorize it/);
+  assert.match(source, /report 1–3 concise candidates without modifying `\.grimoire\/` knowledge files/);
 });
 
 test('human checkpoint authority stays in the main skill; resumption details are reachable', () => {

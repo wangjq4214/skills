@@ -31,7 +31,7 @@ After explicit user invocation of loop, these scenarios illustrate the compositi
 | “Only run the existing tests.” | Test execution and results | No test authoring or automatic test-defect repair. |
 | Required runtime is inaccessible during intent check | Preserve needs-verification for runtime-dependent criteria | Do not infer a gap or change artifact status from missing evidence. |
 | Test command fails because its runner is unavailable | Report the missing prerequisite | Do not manufacture a confirmed product defect or authorize a fix. |
-| ADR implementation is complete; required manual verification is pending | Recommend Testing for an active ADR | No Completed status or overall acceptance before required evidence. |
+| Change touches a path governed by an Active ADR without recording authorization | Report ADR drift or supersession candidate in the final summary | Do not edit `.grimoire/adr/` without authorization. |
 | A Superseded ADR still has code in the repository | Retain historical status | Code presence cannot reactivate the old decision. |
 
 For manual E2E preparation, partial feedback, and version-bound resumption, see [checkpoints.md](./checkpoints.md).

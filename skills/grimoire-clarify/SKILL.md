@@ -11,6 +11,6 @@ Resolve material uncertainty, not every unspecified detail.
 - Wait for blocking decisions. For low-risk, reversible details, state an assumption and continue useful work unless overridden. Never present an assumption as a confirmed fact.
 - Revisit questions only when evidence or an answer exposes another material choice. Prefer zero or one round for small reversible work; five rounds signals a need to narrow scope, not a target.
 
-Under `grimoire-refine`, return settled updates to the coordinator for turn-batched durable recording; do not invoke record after each delta. Keep unconfirmed assumptions separate; choices needed by its settled-only artifact boundary must be resolved before that stage, even if standalone work could proceed provisionally.
+Under `grimoire-refine`, return settled decisions, candidate glossary/ADR items, and separately labeled assumptions to the coordinator rather than invoking `grimoire-record` directly. Choices needed by its settled-only artifact boundary must be resolved before that stage, even if standalone work could proceed provisionally.
 
 Finish when no material blocking decision remains. Summarize settled decisions, explicit assumptions, and unresolved risks; do not add routine confirmation for reversible work.

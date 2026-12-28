@@ -12,7 +12,7 @@ For read-only work, do not write reports or status, apply fixes, or run commands
 
 ## Evidence threshold
 
-Always consider correctness and security when behavior changes; add architecture, compatibility, performance, concurrency, or other lenses only when relevant.
+Always consider correctness and security when behavior changes; add architecture, compatibility, performance, concurrency, or other lenses only when relevant. When `.grimoire/adr/INDEX.md` exists, check whether changed paths touch an Active ADR's `Applies to` scope for constraint violations or unaddressed drift.
 
 Trace changed contracts through actual callers and affected producers/consumers, including unchanged files. Check return values, errors, units, and side effects at those boundaries; a locally correct function can still break a caller using the old contract.
 

@@ -5,12 +5,15 @@ Use body metadata, not YAML frontmatter:
 ```markdown
 # Decision title
 
-**Status:** Proposed
+**Status:** Active
 **Date:** YYYY-MM-DD
+**Applies to:** `path/or/module/`
+**Enforced by:** `path/to/test-or-lint` (or `review guardrail`)
+**Revisit when:** Concrete condition that invalidates this choice.
 
 ## Context
 
-Situation, material constraints, and known alternatives.
+Situation, material constraints, and meaningful rejected alternatives.
 
 ## Decision
 
@@ -24,15 +27,26 @@ What was chosen and why.
 
 | Status | Meaning |
 | --- | --- |
-| Proposed | Recorded, not yet acted on |
-| Implementing | Changes in progress |
-| Testing | Implementation done, verification in progress |
-| Completed | Realized in the system |
-| Deprecated | No longer applicable |
+| Active | Currently governs the `Applies to` scope |
 | Superseded | Replaced by another decision |
+| Deprecated | No longer applicable |
+
+Do not track implementation progress (`Proposed`, `Implementing`, `Testing`, `Completed`) in ADR status.
 
 Supersession links belong in both records:
 - Old: `**Superseded by:** [NNNN-title](./NNNN-title.md)`
 - New: `**Supersedes:** [NNNN-title](./NNNN-title.md)`
 
-A useful constraint record explains the non-obvious commitment: “Partner policy forbids shared customer storage; each tenant needs isolated storage.” A routine choice such as “use the default formatter” usually needs no ADR. Do not invent alternatives when a binding constraint leaves only one viable option.
+## Active ADR index (`.grimoire/adr/INDEX.md`)
+
+List only `Active` ADRs, one row per record; remove `Superseded` and `Deprecated` entries from the index while preserving their files:
+
+```markdown
+# Active ADRs
+
+| ID | Applies to | Rule |
+| --- | --- | --- |
+| [0001](./0001-tenant-storage-isolation.md) | `src/storage/`, `infra/` | Isolate tenant data per store; never share customer buckets or tables. |
+```
+
+Prefer encoding enforceable constraints in tests, types, or linters (`Enforced by`) rather than relying on prose alone. Do not invent alternatives when a binding constraint leaves only one viable option.

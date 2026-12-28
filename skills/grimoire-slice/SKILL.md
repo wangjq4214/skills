@@ -4,7 +4,7 @@ description: Use when asked to break clear requirements or an existing spec into
 disable-model-invocation: false
 ---
 
-Write ticket sets in `.grimoire/ticket/NNNN-title/` primarily for multi-step execution and handoff; do not implement code or invent requirements. Tickets are not a permanent task log. Completed redundant tickets are retired by explicitly invoked `grimoire-tidy`, only after preserving any requirements unique to them and active-work continuity.
+Write local ephemeral ticket sets in `.grimoire/ticket/NNNN-title/` primarily for multi-step execution and handoff; do not implement code or invent requirements. Tickets are execution scaffolding, not a permanent repository log: once execution completes and durable behavior is captured in code, tests, or living specs, local ticket folders can be removed directly without requiring `grimoire-tidy`.
 Standalone invocation does not require refine or its handoff.
 
 Under `grimoire-refine`, require and follow its supplied knowledge boundary, permissions, and endpoint. Return gaps/results to the coordinator rather than settle new semantic choices or launch downstream work. Request a missing coordination contract; do not guess its location.
@@ -13,13 +13,13 @@ Under `grimoire-refine`, require and follow its supplied knowledge boundary, per
 
 Use an adequate current spec, or conversation requirements with clear outcomes, constraints, and acceptance. Reading a spec is not invoking its authoring skill; do not create one merely to satisfy a dependency.
 
-Read available relevant context, applicable ADRs, and affected repository surfaces. Missing optional knowledge files are not prerequisites. Resolve bounded factual questions from evidence. Standalone, surface material scope/solution gaps and recommend refine or spec only when needed and authorized; under refine, return those gaps.
+Read available relevant context, `.grimoire/adr/INDEX.md` (when present) and applicable ADRs, and affected repository surfaces. Missing optional knowledge files are not prerequisites. Resolve bounded factual questions from evidence. Standalone, surface material scope/solution gaps and recommend refine or spec only when needed and authorized; under refine, return those gaps.
 
 When saving requested tickets, create `.grimoire/ticket/NNNN-title/` and missing parents unless writes are restricted; no separate initialization approval is needed. Do not require `grimoire-init` or create unrelated directories or knowledge files; use init only when establishing the CONTEXT/ADR system is requested. A path/type conflict or denied write blocks persistence, not permission to replace existing content.
 
 Allocate the next unused numbered folder. Carry source paths or a concise conversation contract into the README and tickets.
 
-Leave Git configuration (including ignore rules) and agent registration unchanged without separate explicit authorization. The existing Git allowlist permits Markdown tickets; whether to commit them depends on the task lifecycle and user authorization, not ticket creation. Do not install ignore rules or stage/commit tickets merely because they were created; report conflicting ignore rules rather than bypassing them.
+Leave Git configuration (including ignore rules) and agent registration unchanged without separate explicit authorization. The default `.grimoire/.gitignore` allowlist excludes `.grimoire/ticket/` from Git as local ephemeral scaffolding. Do not modify ignore rules, stage, or commit tickets unless explicitly requested; if tracking is explicitly requested and ignore rules conflict, report the conflict rather than bypassing it.
 
 # Decompose
 

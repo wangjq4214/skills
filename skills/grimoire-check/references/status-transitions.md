@@ -6,15 +6,15 @@ Read before proposing or writing status changes. The main skill governs write pe
 
 Do not infer a negative result from unavailable evidence. If evidence needed for a transition is insufficient, leave status unchanged and report needs-verification. Partial implementation counts as unmet for completion; a defensible design alternative meeting the requirements counts as satisfied.
 
-For an ADR, evaluate explicit supersession or approved retirement before implementation progress. Preserve an existing `Superseded` or `Deprecated` status unless an explicit approved lifecycle decision changes it. Old code still present, or absent, cannot reactivate a retired decision. Set `Superseded` only with a referenced replacement ADR; set `Deprecated` only with approved retirement evidence.
+For an ADR, evaluate explicit supersession or approved retirement before compliance checks. Preserve an existing `Superseded` or `Deprecated` status unless an explicit approved lifecycle decision changes it. Old code still present, or absent, cannot reactivate a retired decision. Set `Superseded` only with a referenced replacement ADR; set `Deprecated` only with approved retirement evidence.
 
-For active artifacts, allow a backward implementation-status transition only when current evidence demonstrates a regression or approved scope change. Report the reason; missing runtime access, a partial audit, or unavailable tests is not a reason to downgrade status.
+For active tickets or legacy numbered specs with a status field, allow a backward implementation-status transition only when current evidence demonstrates a regression or approved scope change. Report the reason; missing runtime access, a partial audit, or unavailable tests is not a reason to downgrade status.
 
 ## Tickets and specs
 
-Evaluate every acceptance criterion/requirement, including necessary seams. No criteria, partial coverage, or unresolved required evidence means no status update.
+Living capability specs use `**Updated:**` rather than a progress `Status` field; keep requirements current rather than toggling workflow phases. Evaluate every acceptance criterion/requirement, including necessary seams, before updating any ticket or legacy numbered spec status. No criteria, partial coverage, or unresolved required evidence means no status update.
 
-| Verified state | Ticket | Spec |
+| Verified state | Ticket | Legacy Spec |
 | --- | --- | --- |
 | All requirements satisfied with required evidence | `Done` | `Implemented` |
 | Some satisfied, others demonstrably unmet | `In Progress` | `In Progress` |
@@ -22,24 +22,22 @@ Evaluate every acceptance criterion/requirement, including necessary seams. No c
 
 A partially satisfied criterion is unmet, not a partial pass. Do not promote from a local result while other required checks or human evidence remain pending.
 
-## Active ADRs
+## ADRs
 
-| Established state | Status |
+ADRs use three lifecycle statuses—`Active`, `Superseded`, and `Deprecated`—and do not track implementation progress (`Proposed`, `Implementing`, `Testing`, `Completed`).
+
+| Status | Meaning |
 | --- | --- |
-| Decision not acted on, with sufficient coverage to establish this | `Proposed` |
-| Decision partially implemented, or a demonstrated implementation defect remains | `Implementing` |
-| Implementation complete; identified required verification remains pending | `Testing` |
-| Decision realized across relevant surfaces and all required verification satisfied | `Completed` |
+| `Active` | Decision governs its `Applies to` scope; evaluate compliance across implementation, `Enforced by` checks, and configuration |
+| `Superseded` | Replaced by another ADR (with bidirectional links and removed from `adr/INDEX.md`) |
+| `Deprecated` | No longer applicable (with approved retirement evidence and removed from `adr/INDEX.md`) |
 
-`Testing` records known pending verification, not proof of acceptance. Use it only when implementation completeness and the remaining checks are established; uncertainty about implementation itself leaves status unchanged. Excluded or unavailable required checks do not justify `Completed`. If no execution check is required, direct inspection may provide sufficient verification; do not invent a test requirement.
-
-Constraint ADRs need positive coverage of relevant implementation, dependencies, deployment configuration, and operational evidence where applicable. An empty keyword search does not prove compliance. Prohibited usage is a violation, not retirement.
+An empty keyword search does not prove compliance with a constraint ADR. Report violated Active ADRs as blocking findings or gaps; when an authorized change intentionally replaces an Active ADR, report a supersession candidate rather than changing ADR status without recording authorization.
 
 Examples:
-- Code complete, required manual E2E pending → active ADR `Testing`; ticket stays unchanged until its transition evidence is complete.
 - Existing `Superseded` ADR, old implementation still present → keep `Superseded`.
-- Existing `Completed` ADR, runtime inaccessible and no demonstrated regression → unchanged, needs-verification.
-- Confirmed regression in an active ADR's implementation → `Implementing`, with evidence and downgrade reason.
+- Existing `Active` ADR, runtime inaccessible and no demonstrated violation → unchanged, needs-verification.
+- Authorized change intentionally replaces an `Active` ADR → report supersession candidate (or update only with recording authorization).
 
 ## Writing
 

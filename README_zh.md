@@ -86,20 +86,20 @@ pnpx skills@latest add wangjq4214/skills --skill commit retro skill-forge
 根据任务风险选择最小充分路径：
 
 ```text
-需求讨论       grimoire-refine  →  clarify + 每回合合并长期知识后 record
+需求讨论       grimoire-refine  →  clarify（候选用语与架构决策随 handoff 传递）
   ├─ 简单任务        → 澄清结果交接 → 建议使用 grimoire-loop
-  └─ 需契约／拆分    → 按需选择 grimoire-spec / grimoire-slice → 建议使用 grimoire-loop
+  └─ 需契约／拆分    → 按需选择领域活 spec / 本地临时 slice → 建议使用 grimoire-loop
 
 实现与验证     grimoire-loop
-  ├─ 简单／可回滚    → implement → 定向验证
-  └─ 复杂／多步骤    → plan → implement → test → review + check → 评估 ↺
+  ├─ 简单／可回滚    → implement → 定向验证 → 轻量漂移检查
+  └─ 复杂／多步骤    → plan → implement → test → review + check → 评估 ↺ → 漂移检查 / 事后蒸馏
 
-文档整理       grimoire-tidy    → 沉淀长期知识，安全清理冗余 spec / ticket
+健康审计       grimoire-tidy    → 定期审计过时 ADR、adr/INDEX.md 同步、CONTEXT 冗余与历史遗留文档
 ```
 
-- [grimoire-refine](./skills/grimoire-refine/SKILL.md) 协调需求讨论（`clarify`），仅将具备长期价值的上下文写入知识库（`record`），按需交接 `spec` / `slice`。
-- [grimoire-loop](./skills/grimoire-loop/SKILL.md) 可直接接收对话、规格、工单或已有计划，仅在排序、恢复、协作或用户要求时在 `.grimoire/plans/` 落盘计划。
-- [grimoire-tidy](./skills/grimoire-tidy/SKILL.md) 仅在确认有效需求与活跃工作连续性已妥善承接后，才清理冗余文档。
+- [grimoire-refine](./skills/grimoire-refine/SKILL.md) 协调需求讨论（`clarify`），默认将候选术语与决策带入 handoff 留待实现后蒸馏（仅在明确要求时当场 `record`），按需交接领域活 `spec` / 本地 `slice`。
+- [grimoire-loop](./skills/grimoire-loop/SKILL.md) 可直接接收对话、规格、工单或已有计划，仅在排序、恢复、协作或用户要求时在本地 `.grimoire/plans/` 落盘计划，并在收尾执行轻量知识漂移检查。
+- [grimoire-tidy](./skills/grimoire-tidy/SKILL.md) 用于定期审计已入 Git 的 `.grimoire/` 知识（失锚/过时 ADR、`adr/INDEX.md` 漂移、臃肿的 `CONTEXT.md` 及历史遗留文档），不碰默认忽略的本地临时 ticket/plan。
 - 范围明确的单项任务可直接调用专业技能（`grimoire-debug`、`grimoire-implement`、`grimoire-test`、`grimoire-review`、`grimoire-check`），无需经过编排器。
 
 ### 大型代码库改造（`Grimoire`）
@@ -137,15 +137,15 @@ paper-research  →  paper-write  +  paper-figure  →  paper-review
 
 | 技能 | 调用方式 | 阶段 | 描述 |
 | --- | :---: | --- | --- |
-| 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `👤 用户调用` | 初始化 | 按需初始化 `.grimoire/` 项目知识库与 Agent 注册 |
-| 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `👤 用户调用` | 维护 | 沉淀长期知识，在保留活跃契约的前提下清理冗余 spec/ticket |
-| 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `👤 用户调用` | 需求设计 | 协调澄清、上下文落盘、规格、工单与执行交接 |
+| 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `👤 用户调用` | 初始化 | 按需初始化 `.grimoire/` 长期知识库（`CONTEXT`、`adr/`、`spec/`）与 Agent 注册 |
+| 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `👤 用户调用` | 维护 | 定期审计已入 Git 的过时 ADR、`adr/INDEX.md`、`CONTEXT` 与历史遗留文档 |
+| 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `👤 用户调用` | 需求设计 | 协调澄清、候选知识交接、领域活规格、本地临时工单与执行交接 |
 | 🔍 **[grimoire-clarify](./skills/grimoire-clarify/SKILL.md)** | `🤖 自动调用` | 需求设计 | 只解决会阻塞行动的关键歧义 |
-| 🧠 **[grimoire-record](./skills/grimoire-record/SKILL.md)** | `🤖 自动调用` | 需求设计 | 维护持久的项目术语、领域关系与架构决策（ADR） |
-| 📝 **[grimoire-spec](./skills/grimoire-spec/SKILL.md)** | `🤖 自动调用` | 需求设计 | 根据需求与上下文生成适量规格与可验证验收标准 |
-| ✂️ **[grimoire-slice](./skills/grimoire-slice/SKILL.md)** | `🤖 自动调用` | 需求设计 | 将需求拆分为连贯的价值或使能工单 |
+| 🧠 **[grimoire-record](./skills/grimoire-record/SKILL.md)** | `🤖 自动调用` | 需求设计 | 维护项目术语表、非显式约束、带代码锚点的 ADR 与 `adr/INDEX.md` |
+| 📝 **[grimoire-spec](./skills/grimoire-spec/SKILL.md)** | `🤖 自动调用` | 需求设计 | 维护按能力/领域组织的活规格与可验证验收标准 |
+| ✂️ **[grimoire-slice](./skills/grimoire-slice/SKILL.md)** | `🤖 自动调用` | 需求设计 | 将需求拆分为本地临时性的价值或使能工单 |
 | 🗺️ **[grimoire-plan](./skills/grimoire-plan/SKILL.md)** | `🤖 自动调用` | 交付实现 | 按需生成可修订实现计划，支持单独或在 loop 内使用 |
-| 🔄 **[grimoire-loop](./skills/grimoire-loop/SKILL.md)** | `👤 用户调用` | 交付实现 | 编排实现与按风险缩放的 QA；仅在有价值或明确要求时规划 |
+| 🔄 **[grimoire-loop](./skills/grimoire-loop/SKILL.md)** | `👤 用户调用` | 交付实现 | 编排实现、按风险缩放的 QA，以及交付后的知识漂移检查 |
 | 🐛 **[grimoire-debug](./skills/grimoire-debug/SKILL.md)** | `🤖 自动调用` | 交付实现 | 自适应诊断深度，以复现和因果证据定位故障 |
 | ⚙️ **[grimoire-implement](./skills/grimoire-implement/SKILL.md)** | `🤖 自动调用` | 交付实现 | 根据明确的计划、工单、规格或对话实现代码 |
 | 🧪 **[grimoire-test](./skills/grimoire-test/SKILL.md)** | `🤖 自动调用` | 质量保障 | 选择合适结构与边界编写适量测试 |

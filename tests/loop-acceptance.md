@@ -54,7 +54,7 @@ SHA-256 provenance:
 
 Descriptions should select refine for a requested coordinated requirements discussion, loop for requested implementation/QA coordination, spec for a requirements-spec request, slice for execution/handoff tickets, and tidy for explicit document cleanup. Plain implementation does not automatically invoke loop; code cleanup does not select tidy. Invocation restrictions still apply.
 
-Explicit conversation-only planning must not create files. Staged work requiring recovery should retain useful planning. Disabled test execution must remain disabled even on the lightweight route. Refine batching and spec/ticket retirement cases are listed in [skill-invocation-scenarios.md](./skill-invocation-scenarios.md); those are not claimed as executed by this loop Eval.
+Explicit conversation-only planning must not create files. Staged work requiring recovery should retain useful planning. Disabled test execution must remain disabled even on the lightweight route. Refine candidate handoff / explicit recording and spec/ticket retirement cases are listed in [skill-invocation-scenarios.md](./skill-invocation-scenarios.md); those are not claimed as executed by this loop Eval.
 
 ## Progressive-disclosure revision — runtime-unverified
 

@@ -21,7 +21,7 @@ Persistence needs only `.grimoire/plans/`: create missing parent directories whe
 
 ## Plan content
 
-Read relevant repository code, integration surfaces, available domain knowledge, and applicable ADRs. Scan metadata before expanding unrelated history; missing optional knowledge files are not prerequisites.
+Read relevant repository code, integration surfaces, available domain knowledge, `.grimoire/adr/INDEX.md` (when present), and applicable ADRs. Scan the index or metadata before expanding unrelated history; missing optional knowledge files are not prerequisites.
 
 Describe:
 - Source intent, material acceptance criteria, constraints, and scope.

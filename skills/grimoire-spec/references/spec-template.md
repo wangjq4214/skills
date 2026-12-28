@@ -3,12 +3,11 @@
 Omit sections that add no requirement, decision, or verification value.
 
 ```markdown
-# Feature title
+# Capability title
 
-**Spec ID:** NNNN
-**Status:** Draft
-**Date:** YYYY-MM-DD
+**Updated:** YYYY-MM-DD
 **Sources:** Requirement source paths or a concise conversation contract.
+**ADRs:** Applicable Active ADR links (omit if none).
 
 ## Requirements
 

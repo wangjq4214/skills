@@ -12,14 +12,13 @@ Treat other names, including `CURSOR.md` and `AGENT.md`, as candidates only when
 <!-- GRIMOIRE:START -->
 ## Grimoire
 
-This project maintains a grimoire at `.grimoire/`:
+This project maintains shared knowledge at `.grimoire/`:
 
-- `CONTEXT.md` — domain concepts and terminology (may split into `CONTEXT-[domain].md`)
-- `adr/` — architecture decision records
-- `spec/` — requirements specifications
-- `ticket/` — implementation plans
+- `CONTEXT.md` — project glossary and non-obvious domain constraints (may split into `CONTEXT-[domain].md`)
+- `adr/` — active architecture decision records (scan `adr/INDEX.md` first)
+- `spec/` — living capability/domain specifications
 
-Consult relevant grimoire files before making design decisions that affect project concepts, architecture, or requirements.
+Consult `adr/INDEX.md` and relevant grimoire files before making design decisions that affect project concepts, architecture, or requirements.
 <!-- GRIMOIRE:END -->
 ```
 

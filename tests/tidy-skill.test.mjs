@@ -52,28 +52,30 @@ test('static: tidy separates evaluation from ordered execution and final verific
   assert.match(source, /Completion requires no introduced dangling references or unexplained information loss/);
 });
 
-test('static: specs keep requirements value without becoming a small-task prerequisite', () => {
+test('static: specs are living capability contracts without becoming a small-task prerequisite', () => {
   const spec = read('skills/grimoire-spec/SKILL.md');
   assert.match(spec, /A spec retains value after implementation/);
   assert.match(spec, /Small tasks may proceed from clear conversation requirements without a spec/);
-  assert.match(spec, /Retirement belongs to explicitly invoked `grimoire-tidy`, not spec completion/);
-  assert.match(spec, /retire only redundant documents after its preservation and safety gates pass/);
+  assert.match(spec, /Retirement of obsolete or legacy numbered specs belongs to explicitly invoked `grimoire-tidy`, not spec completion/);
+  assert.match(spec, /keep living capability specs current in place/);
 });
 
-test('static: tickets serve execution and handoff without losing ticket-only requirements', () => {
+test('static: tickets serve as local ephemeral scaffolding without routine tidy cleanup', () => {
   const slice = read('skills/grimoire-slice/SKILL.md');
-  assert.match(slice, /primarily for multi-step execution and handoff/);
-  assert.match(slice, /Tickets are not a permanent task log/);
-  assert.match(slice, /Completed redundant tickets are retired by explicitly invoked `grimoire-tidy`/);
-  assert.match(slice, /only after preserving any requirements unique to them and active-work continuity/);
+  assert.match(slice, /Write local ephemeral ticket sets in `\.grimoire\/ticket\/NNNN-title\/` primarily for multi-step execution and handoff/);
+  assert.match(slice, /not a permanent repository log/);
+  assert.match(slice, /local ticket folders can be removed directly without requiring `grimoire-tidy`/);
   assert.match(slice, /Use an adequate current spec, or conversation requirements/);
   assert.match(slice, /do not create one merely to satisfy a dependency/);
 });
 
-test('static: tidy retires redundancy rather than useful contracts or completion status', () => {
+test('static: tidy audits Git-tracked knowledge health and excludes local ephemeral workspaces', () => {
   assert.match(source, /not a permanent task log/);
   assert.match(source, /Specs are requirements contracts with continuing value/);
-  assert.match(source, /Retire completed redundant documents when the gates below pass/);
+  assert.match(source, /local untracked `ticket\/` and `plans\/` workspaces stay outside Git by default and are excluded from `grimoire-tidy`/);
+  assert.match(source, /Stale or unanchored ADRs & `adr\/INDEX\.md` drift/);
+  assert.match(source, /Bloated `CONTEXT\.md`/);
+  assert.match(source, /Retire completed redundant tracked documents or stale knowledge when the gates below pass/);
   assert.match(source, /do not delete useful specs merely because implementation is complete/);
   assert.match(source, /Status alone neither permits nor blocks retirement/);
   assert.match(source, /Retain a spec or ticket holding unique requirements if no adequate destination exists/);

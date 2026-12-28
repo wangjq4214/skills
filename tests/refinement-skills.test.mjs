@@ -36,37 +36,38 @@ test('refinement instructions have no broken local references', () => {
   }
 });
 
-test('turn-batched durable recording and coordinated artifact boundaries remain explicit', () => {
+test('post-implementation recording, slim CONTEXT/ADR rules, and artifact boundaries remain explicit', () => {
   const refine = skill('refine');
   const record = skill('record');
-  assert.match(refine, /Within each user turn, collect related settled domain knowledge and consequential durable decisions\/constraints into one pending batch/);
-  assert.match(refine, /Invoke record for an authorized qualifying batch before yielding to the user or handing off to artifact work, not after each delta/);
-  assert.match(refine, /Keep ordinary task requirements in the handoff or selected artifacts; exclude unresolved statements and unconfirmed assumptions/);
-  assert.match(refine, /If nothing qualifies[^\n]*without invoking record/);
-  assert.match(refine, /Pass record the batch, sources, relevant prior reads\/results, and the user's recording authorization, scope, and write restrictions/);
-  assert.match(refine, /Delegate deduplication, index maintenance, and ADR consistency checks to record/);
-  assert.match(refine, /use this report to reconcile the batch rather than repeat its checks/);
-  assert.match(refine, /Retain blocked or unverified items as pending/);
-  assert.match(record, /Reuse relevant reads unless sources changed or conflicts require rechecking/);
-  assert.match(record, /process the coordinator's authorized qualifying batch before a user-turn pause or artifact handoff/);
-  for (const name of ['refine', 'record', 'clarify']) {
-    assert.doesNotMatch(skill(name), /process each settled delta|After each resolved discussion delta|overrides standalone batching|live recording before the next round/);
-  }
+  const adrTemplate = read('skills/grimoire-record/references/adr-template.md');
+  const contextTemplate = read('skills/grimoire-record/references/context-template.md');
+  assert.match(refine, /By default, do \*\*not\*\* invoke `grimoire-record` during refine/);
+  assert.match(refine, /carry candidate glossary terms and cross-module decisions in the handoff for post-implementation distillation after `grimoire-loop`/);
+  assert.match(refine, /Invoke `grimoire-record` during refine only when the user explicitly asks to persist durable knowledge now/);
+  assert.match(refine, /Delegate deduplication, `CONTEXT\.md` index maintenance, and `adr\/INDEX\.md` \/ ADR consistency checks to `record`/);
+  assert.match(refine, /retain blocked or unverified items as Pending/);
+  assert.match(record, /Skip code-derivable module relationships \(owned by source code and `grimoire-map`\)/);
+  assert.match(record, /Default to recording ADRs once the decision has landed in code \(`Active`\) or when explicitly requested/);
+  assert.match(record, /every ADR requires `\*\*Applies to:\*\*`, `\*\*Enforced by:\*\*`, and `\*\*Revisit when:\*\*`/);
+  assert.match(record, /keep `adr\/INDEX\.md` synced to `Active` ADRs only/);
+  assert.match(adrTemplate, /body metadata, not YAML frontmatter/);
+  assert.match(adrTemplate, /Do not track implementation progress \(`Proposed`, `Implementing`, `Testing`, `Completed`\) in ADR status/);
+  assert.match(contextTemplate, /Do not record code-derivable module structure or dependency graphs/);
   assert.match(skill('clarify'), /Never present an assumption as a confirmed fact/);
-  assert.match(skill('record'), /Skip[^\n]*unconfirmed assumptions/);
-  assert.match(skill('refine'), /No downstream invention followed by retrospective recording/i);
+  assert.match(skill('clarify'), /return settled decisions, candidate glossary\/ADR items, and separately labeled assumptions/);
+  assert.match(record, /Skip[^\n]*unconfirmed assumptions/);
+  assert.match(refine, /No downstream invention followed by retrospective recording/i);
   for (const name of ['spec', 'slice']) {
     assert.match(skill(name), /require and follow its supplied knowledge boundary, permissions, and endpoint/);
   }
-  assert.match(skill('refine'), /recommend user invocation of `grimoire-loop`; do not start it/);
-  assert.match(read('skills/grimoire-record/references/adr-template.md'), /body metadata, not YAML frontmatter/);
+  assert.match(refine, /recommend user invocation of `grimoire-loop`; do not start it/);
 });
 
 test('knowledge recording requires user authorization rather than settled facts', () => {
   const record = skill('record');
   assert.match(record, /A user request to record or update knowledge authorizes writes for that requested scope, subject to write restrictions/);
   assert.match(record, /do not ask for redundant confirmation/);
-  assert.match(record, /A settled fact, a correction in conversation, or a batch discovered by `grimoire-refine` is not write authorization/);
+  assert.match(record, /A settled fact, a correction in conversation, or a candidate batch from `grimoire-refine`, `grimoire-loop`, or `grimoire-refactor` is not write authorization/);
   assert.match(record, /A coordinator must pass through the user's recording authorization and scope/);
   assert.match(record, /Without that authorization, return qualifying candidates as unpersisted, pending approval/);
   assert.match(record, /Do not create or modify knowledge-store files/);
@@ -76,9 +77,8 @@ test('refine keeps recording permission separate from workflow and artifact sele
   const refine = skill('refine');
   assert.match(refine, /Invoking refine or selecting spec\/ticket output does not authorize CONTEXT\/ADR writes/);
   assert.match(refine, /An explicit user request to record knowledge authorizes that scope without another confirmation/);
-  assert.match(refine, /otherwise keep discovered knowledge as unpersisted candidates and obtain approval before writing/);
   assert.match(refine, /Track recording authorization separately from artifact permissions/);
-  assert.match(refine, /apply the same recording-authorization gate before resuming/);
+  assert.match(refine, /apply the immediate-recording gate only if explicitly requested/);
   assert.doesNotMatch(refine, /Refinement authorizes automatic knowledge recording unless restricted/);
 });
 
@@ -95,7 +95,7 @@ test('refine loads the selected specialist method instead of merely naming it', 
   assert.match(source, /Load their full instructions and required references from the reported paths; inline execution is sufficient/);
   assert.match(source, /Never guess an installation path or treat naming a skill as execution/);
   assert.match(source, /If unavailable or invocation requires user action, report the blocked stage/);
-  assert.match(source, /load artifact skills only when selected/);
+  assert.match(source, /Load `clarify` for discussion, `record` only when explicitly authorized for immediate recording, and artifact skills only when selected/);
   assert.match(source, /Run selected specialists and read their outputs/);
 });
 
@@ -112,24 +112,26 @@ test('spec and slice create only authorized artifact paths without initializatio
     assert.match(source, /unused.*(?:names|folder)/, name);
     assert.doesNotMatch(source, /otherwise stop and request `grimoire-init`/, name);
   }
+  assert.match(skill('spec'), /capability- or domain-named living specs/);
+  assert.doesNotMatch(read('skills/grimoire-spec/references/spec-template.md'), /\*\*Status:\*\* Draft/);
 });
 
 test('artifact creation leaves Git policy, registration, and commits separately authorized', () => {
   for (const name of ['spec', 'slice']) {
     const source = skill(name);
     assert.match(source, /Leave Git configuration \(including ignore rules\) and agent registration unchanged without separate explicit authorization/, name);
-    assert.match(source, /existing Git allowlist permits Markdown/, name);
-    assert.match(source, /(?:Report|report) conflicting ignore rules rather than bypassing them/, name);
   }
+  assert.match(skill('spec'), /existing Git allowlist permits Markdown/);
+  assert.match(skill('spec'), /Report conflicting ignore rules rather than bypassing them/);
   assert.match(skill('spec'), /neither installs that policy nor authorizes staging or committing/);
-  assert.match(skill('slice'), /whether to commit them depends on the task lifecycle and user authorization, not ticket creation/);
+  assert.match(skill('slice'), /excludes `\.grimoire\/ticket\/` from Git as local ephemeral scaffolding/);
+  assert.match(skill('slice'), /Do not modify ignore rules, stage, or commit tickets unless explicitly requested/);
 });
 
 test('refinement distinguishes missing artifact directories from pending knowledge initialization', () => {
   const refine = skill('refine');
   assert.match(refine, /Missing initialization or recording permission does not block selected spec\/ticket work/);
-  assert.match(refine, /If the knowledge store is absent[^\n]*do not initialize it without authorization/);
-  assert.match(refine, /keep unauthorized or failed updates Pending without blocking resumption unless the user or caller explicitly requires persistence/);
+  assert.match(refine, /if absent, report that `grimoire-init` is needed and do not initialize it without authorization/);
   assert.match(refine, /Only when the user or caller explicitly requires knowledge persistence do blocked or unverified qualifying record updates prevent overall completion/);
   assert.match(skill('record'), /Before qualifying writes/);
   assert.match(skill('record'), /an artifact-only `\.grimoire\/` is not initialization/);

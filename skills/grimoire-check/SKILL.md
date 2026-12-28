@@ -13,7 +13,7 @@ Standalone, remain read-only: report findings without changing Spec, Ticket, or 
 
 Accept a plan, ticket, spec, acceptance criteria, or clear conversation goal; no formal plan is required. Derive the behavior-and-constraint checklist from original requirements before comparing implementation summaries or tests, so their omissions do not define the audit scope. Retain a source reference for each scoped outcome, including required error paths and constraints. If original sources are unavailable, disclose the limit rather than treating a summary as exhaustive. Ask only when competing interpretations would change the verdict; otherwise bound assumptions.
 
-Read source artifacts, applicable ADRs, actual implementation, relevant tests/configuration, and available runtime evidence. Separate intent from optional design choices. Inspect related changes for scope expansion; do not infer behavior from filenames.
+Read source artifacts, `.grimoire/adr/INDEX.md` (when present) and applicable ADRs, actual implementation, relevant tests/configuration, and available runtime evidence. Separate intent from optional design choices. Inspect related changes for scope expansion; do not infer behavior from filenames.
 
 Each outcome must have evidence or an explicit evidence gap:
 - **match** — evidence establishes required behavior and constraints.
@@ -30,6 +30,6 @@ Cross-check each scoped source requirement against the checklist and criterion-s
 
 When reporting is enabled, return criterion-to-evidence results, summary counts, material deviations/extras, blockers, uncertainty, and coverage gaps. Include source snapshot and commands/results where relevant. Complete the audit when all scoped outcomes are classified or explicitly unverified; audit completion does not imply acceptance.
 
-Before proposing or writing artifact statuses, read [status-transitions.md](./references/status-transitions.md). Change only authorized status fields supported by evidence; preserve non-status content and report every mutation. Do not update an artifact whose transition evidence is insufficient; the explicit ADR Testing transition records pending verification, not acceptance. A local result cannot establish global completion.
+Before proposing or writing artifact statuses, read [status-transitions.md](./references/status-transitions.md). Change only authorized status fields supported by evidence; preserve non-status content and report every mutation. Do not update an artifact whose transition evidence is insufficient. ADRs use `Active`, `Superseded`, and `Deprecated` rather than implementation-progress statuses; report Active ADR violations or supersession candidates rather than recording progress phases. A local result cannot establish global completion.
 
 For quantitative simplification, refactoring, or batch assignments, read [batch-context.md](./references/batch-context.md) for criterion-specific measurements and integrated-tree evidence.
