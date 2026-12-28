@@ -1,5 +1,17 @@
 # skills
 
+## 1.0.0
+
+### Major Changes
+
+- Separate durable Git-tracked knowledge (`CONTEXT.md` trimmed to glossary and non-obvious constraints, simplified `Active`/`Superseded`/`Deprecated` ADRs with code/enforcement/revisit anchors and Active-only `adr/INDEX.md`, and living capability `spec/`) from local ephemeral `ticket/` and `plans/` workspaces; defer ADR/glossary recording out of `grimoire-refine` by default and add lightweight post-change drift checks to `grimoire-loop` and `grimoire-refactor`; refocus `grimoire-tidy` on periodic Git-tracked knowledge health audits.
+
+### Minor Changes
+
+- Add four explicitly invoked Grimoire workflow coordinator skills: `grimoire-hotfix` (urgent minimal-diff incident/regression fixes with original-symptom verification), `grimoire-ship` (pre-commit/PR diff-scoped cleanup, verification, joint QA, and handoff summary), `grimoire-assess` (read-only pre-change impact, blast-radius, compatibility/rollback risk, and go/no-go assessment), and `grimoire-onboard` (read-only repository/subsystem onboarding brief and optional baseline capture), registered across `skills.sh.json`, `.claude-plugin/marketplace.json`, `grimoire-init`, bilingual READMEs, and static regression tests.
+- Expand `Paper` skill audits with visual page-level and reference-style checks in `paper-figure`, placeholder triage and over-defensiveness checks in `paper-review`, and bullet-list, unreferenced figure-label, and citation-padded orphan-line checks in `paper-write/scripts/paper_check.py`.
+- Slim core Grimoire skills, surface hard boundaries up front, extract conditional joint review/check guidance out of `grimoire-loop`, deduplicate LOC and map persistence references, add an explicit-only workflow routing table to `grimoire-init`, add read-only probe guidance to `grimoire-review`, add conditional `State & invariants` and `Spike / Compare` sections to `grimoire-plan`, clarify the `grimoire-plan` vs. `grimoire-slice` boundary, and add the redline evaluation suite (`tests/redline-evals.test.mjs`) with fixtures, guardrail assertions, and size-budget checks.
+
 ## 0.7.0
 
 ### Minor Changes
