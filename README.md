@@ -32,7 +32,7 @@ Unlike flat prompt libraries that leave the model guessing when and how to apply
 
 | Suite | Skills | Focus |
 | --- | :---: | --- |
-| 🔮 **Grimoire** | 22 | End-to-end software engineering: refinement, specs, slicing, planning, debugging, implementation, QA, and repo-scale refactoring |
+| 🔮 **Grimoire** | 23 | End-to-end software engineering: refinement, specs, slicing, planning, debugging, implementation, QA, and repo-scale refactoring |
 | 📄 **Paper** | 4 | English academic paper lifecycle: research framing, manuscript drafting & LaTeX verification, conference figures/tables, and PC-style review & rebuttal |
 | 🧰 **Common** | 3 | Standalone daily utilities: Conventional Commits, agent retrospectives, and skill authoring/auditing |
 
@@ -105,6 +105,7 @@ Ship           grimoire-ship    → diff-scoped simplify → test → review + c
 Health audit   grimoire-tidy    → periodic audit of stale ADRs, adr/INDEX.md, CONTEXT, and legacy docs
 ```
 
+- [grimoire-help](./skills/grimoire-help/SKILL.md) routes a natural-language request to the matching Grimoire workflow orchestrator (or lists available workflows) without performing task work itself.
 - [grimoire-onboard](./skills/grimoire-onboard/SKILL.md) builds a source-backed mental model of an unfamiliar repo or subsystem (flows, commands, hazards, doc drift) with optional `.grimoire/` baseline capture.
 - [grimoire-assess](./skills/grimoire-assess/SKILL.md) evaluates high-risk changes before edits via read-only blast-radius tracing, structural/compatibility review, and a go/no-go recommendation.
 - [grimoire-refine](./skills/grimoire-refine/SKILL.md) coordinates requirements discussion (`clarify`), passes candidate glossary/ADR items in the handoff (recording immediately only when explicitly requested), and optionally hands off to living `spec` / local `slice`.
@@ -149,25 +150,26 @@ Invocation modes:
 
 | Skill | Mode | Area | Description |
 | --- | :---: | --- | --- |
-| 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `👤 User` | Setup | Bootstrap `.grimoire/` durable knowledge store (`CONTEXT`, `adr/`, `spec/`) and agent registration |
-| 🧭 **[grimoire-onboard](./skills/grimoire-onboard/SKILL.md)** | `👤 User` | Setup | Read-only repo/subsystem onboarding: entry points, flows, commands, hazards, and optional `.grimoire/` baseline |
-| 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `👤 User` | Maintenance | Periodic health audit of Git-tracked ADRs, `adr/INDEX.md`, `CONTEXT`, and legacy docs |
-| 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `👤 User` | Design | Coordinate clarification, candidate knowledge handoff, living specs, local tickets, and loop handoff |
-| 🧭 **[grimoire-assess](./skills/grimoire-assess/SKILL.md)** | `👤 User` | Design | Read-only pre-change impact assessment, blast-radius trace, rollback risk, and go/no-go verdict |
+| 🧭 **[grimoire-help](./skills/grimoire-help/SKILL.md)** | `🤖 Auto` | Routing | Route natural-language requests to the right Grimoire orchestrator (or list workflows) |
+| 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `🤖 Auto` | Setup | Bootstrap `.grimoire/` durable knowledge store (`CONTEXT`, `adr/`, `spec/`) and agent registration |
+| 🧭 **[grimoire-onboard](./skills/grimoire-onboard/SKILL.md)** | `🤖 Auto` | Setup | Read-only repo/subsystem onboarding: entry points, flows, commands, hazards, and optional `.grimoire/` baseline |
+| 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `🤖 Auto` | Maintenance | Periodic health audit of Git-tracked ADRs, `adr/INDEX.md`, `CONTEXT`, and legacy docs |
+| 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `🤖 Auto` | Design | Coordinate clarification, candidate knowledge handoff, living specs, local tickets, and loop handoff |
+| 🧭 **[grimoire-assess](./skills/grimoire-assess/SKILL.md)** | `🤖 Auto` | Design | Read-only pre-change impact assessment, blast-radius trace, rollback risk, and go/no-go verdict |
 | 🔍 **[grimoire-clarify](./skills/grimoire-clarify/SKILL.md)** | `🤖 Auto` | Design | Resolve only material blocking ambiguity |
 | 🧠 **[grimoire-record](./skills/grimoire-record/SKILL.md)** | `🤖 Auto` | Design | Maintain project glossary, non-obvious constraints, anchored ADRs, and `adr/INDEX.md` |
 | 📝 **[grimoire-spec](./skills/grimoire-spec/SKILL.md)** | `🤖 Auto` | Design | Maintain living capability specs and observable acceptance criteria |
 | ✂️ **[grimoire-slice](./skills/grimoire-slice/SKILL.md)** | `🤖 Auto` | Design | Decompose requirements into local ephemeral value or enabling tickets |
 | 🗺️ **[grimoire-plan](./skills/grimoire-plan/SKILL.md)** | `🤖 Auto` | Delivery | Create revisable implementation plans when needed, standalone or within loop |
-| 🔄 **[grimoire-loop](./skills/grimoire-loop/SKILL.md)** | `👤 User` | Delivery | Coordinate implementation, risk-scaled QA, and post-change knowledge drift checks |
-| 🚑 **[grimoire-hotfix](./skills/grimoire-hotfix/SKILL.md)** | `👤 User` | Delivery | Coordinate urgent bug fixes with minimal blast radius, regression tests, and symptom verification |
-| 🚢 **[grimoire-ship](./skills/grimoire-ship/SKILL.md)** | `👤 User` | Delivery | Prepare existing changes for commit or PR with diff-scoped cleanup, QA, and evidence summary |
+| 🔄 **[grimoire-loop](./skills/grimoire-loop/SKILL.md)** | `🤖 Auto` | Delivery | Coordinate implementation, risk-scaled QA, and post-change knowledge drift checks |
+| 🚑 **[grimoire-hotfix](./skills/grimoire-hotfix/SKILL.md)** | `🤖 Auto` | Delivery | Coordinate urgent bug fixes with minimal blast radius, regression tests, and symptom verification |
+| 🚢 **[grimoire-ship](./skills/grimoire-ship/SKILL.md)** | `🤖 Auto` | Delivery | Prepare existing changes for commit or PR with diff-scoped cleanup, QA, and evidence summary |
 | 🐛 **[grimoire-debug](./skills/grimoire-debug/SKILL.md)** | `🤖 Auto` | Delivery | Reproduce and diagnose failures with adaptive depth and causal evidence |
 | ⚙️ **[grimoire-implement](./skills/grimoire-implement/SKILL.md)** | `🤖 Auto` | Delivery | Implement code from a clear plan, ticket, spec, or conversation |
 | 🧪 **[grimoire-test](./skills/grimoire-test/SKILL.md)** | `🤖 Auto` | QA | Write proportionate tests using appropriate structures and boundaries |
 | 📋 **[grimoire-review](./skills/grimoire-review/SKILL.md)** | `🤖 Auto` | QA | Review diffs and code for defects and risks with evidence-backed severity |
 | ✅ **[grimoire-check](./skills/grimoire-check/SKILL.md)** | `🤖 Auto` | QA | Audit behavior against original user intent, criteria, and artifacts |
-| 🧩 **[grimoire-refactor](./skills/grimoire-refactor/SKILL.md)** | `👤 User` | Refactoring | Coordinate large refactoring through dependency-ordered waves and integrated acceptance |
+| 🧩 **[grimoire-refactor](./skills/grimoire-refactor/SKILL.md)** | `🤖 Auto` | Refactoring | Coordinate large refactoring through dependency-ordered waves and integrated acceptance |
 | 🧭 **[grimoire-map](./skills/grimoire-map/SKILL.md)** | `🤖 Auto` | Refactoring | Persist and incrementally refresh an evidence-backed codebase map |
 | 🏗️ **[grimoire-improve](./skills/grimoire-improve/SKILL.md)** | `🤖 Auto` | Refactoring | Audit architecture and implement authorized responsibility/dependency improvements |
 | 🧹 **[grimoire-simplify](./skills/grimoire-simplify/SKILL.md)** | `🤖 Auto` | Refactoring | Simplify behavior-preserving code from one function to a full repository |

@@ -10,12 +10,12 @@ const path = 'skills/grimoire-onboard/SKILL.md';
 const source = read(path);
 
 // Static authoring checks only; these do not prove an agent's runtime compliance.
-test('static: onboard is explicitly user-invoked, registered, and within byte budget', () => {
+test('static: onboard supports auto-invocation, is registered, and within byte budget', () => {
   const metadata = source.match(/^---\n([\s\S]*?)\n---/);
   assert.ok(metadata, 'frontmatter missing');
   assert.match(metadata[1], /^name: grimoire-onboard$/m);
   assert.match(metadata[1], /^description: .+/m);
-  assert.match(metadata[1], /^disable-model-invocation: true$/m);
+  assert.doesNotMatch(metadata[1], /^disable-model-invocation:/m);
   assert.ok(Buffer.byteLength(source, 'utf8') <= 5200, `grimoire-onboard SKILL.md bytes: ${Buffer.byteLength(source, 'utf8')}`);
 
   const registryEntries = JSON.parse(read('skills.sh.json')).groupings.flatMap(group => group.skills);

@@ -1,7 +1,6 @@
 ---
 name: grimoire-refine
-description: Use when explicitly invoked to work through requirements and choose a handoff, spec, or ticket set. Not for implementation planning or code execution.
-disable-model-invocation: true
+description: Use to work through requirements and choose a handoff, spec, or ticket set. Not for implementation planning or code execution.
 ---
 
 Coordinate requirements refinement using `grimoire-clarify`, `grimoire-record` (only when explicitly authorized for immediate persistence), and `grimoire-spec` / `grimoire-slice`. Refine owns routing and verification, not specialist methods, implementation planning, or code execution.

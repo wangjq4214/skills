@@ -139,10 +139,10 @@ test('loop finalization keeps evidence freshness and acceptance separate from ta
 
 test('automatic implementation selection cannot implicitly start loop', () => {
   const metadata = name => skill(name).match(/^---\r?\n([\s\S]*?)\r?\n---/)[1];
-  assert.doesNotMatch(metadata('implement'), /^disable-model-invocation: true$/m);
-  assert.match(metadata('loop'), /^disable-model-invocation: true$/m);
-  assert.match(skill('implement'), /do not start `grimoire-loop`; it requires explicit user invocation/);
-  assert.match(skill('loop'), /only on explicit user invocation, not automatically from a specialist/);
+  assert.doesNotMatch(metadata('implement'), /^disable-model-invocation:/m);
+  assert.doesNotMatch(metadata('loop'), /^disable-model-invocation:/m);
+  assert.match(skill('implement'), /do not automatically escalate into `grimoire-loop`/);
+  assert.match(skill('loop'), /not automatically escalated from a specialist or a plain coding request/);
 });
 
 test('disabled tests stay excluded inline, in delegates, and during finalization', () => {

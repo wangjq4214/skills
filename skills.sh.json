@@ -4,6 +4,7 @@
     {
       "title": "Grimoire",
       "skills": [
+        "grimoire-help",
         "grimoire-init",
         "grimoire-onboard",
         "grimoire-tidy",

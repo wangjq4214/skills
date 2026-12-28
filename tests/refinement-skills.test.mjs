@@ -17,8 +17,7 @@ test('refinement skill identities and invocation modes remain intact', () => {
     const metadata = skill(name).match(/^---\r?\n([\s\S]*?)\r?\n---/)[1];
     assert.match(metadata, new RegExp(`^name: grimoire-${name}$`, 'm'));
     assert.match(metadata, /^description: .+/m);
-    assert.equal(/^disable-model-invocation: true$/m.test(metadata), name === 'refine');
-    if (['spec', 'slice'].includes(name)) assert.match(metadata, /^disable-model-invocation: false$/m);
+    assert.doesNotMatch(metadata, /^disable-model-invocation:/m);
   }
 });
 

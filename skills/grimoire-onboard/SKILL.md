@@ -1,7 +1,6 @@
 ---
 name: grimoire-onboard
-description: Use when explicitly invoked to onboard to an unfamiliar repository, legacy subsystem, or inherited module—mapping entry points, data/state flow, verification commands, architectural hazards, and optional .grimoire baseline capture. Not for answering a narrow code-navigation question (use grimoire-map), evaluating a specific proposed change (use grimoire-assess), or refactoring code (use grimoire-refactor).
-disable-model-invocation: true
+description: Use to onboard to an unfamiliar repository, legacy subsystem, or inherited module—mapping entry points, data/state flow, verification commands, architectural hazards, and optional .grimoire baseline capture. Not for answering a narrow code-navigation question (use grimoire-map), evaluating a specific proposed change (use grimoire-assess), or refactoring code (use grimoire-refactor).
 ---
 
 Coordinate read-only repository or subsystem onboarding through `grimoire-map`, `grimoire-improve`, and optionally authorized `grimoire-init` and `grimoire-record`. Own onboarding scope, read-only code discipline, synthesis into an actionable mental model, and separate persistence gates while specialists own their methods; never nest `grimoire-loop` or `grimoire-refactor`, and never introduce a parallel evidence ledger.

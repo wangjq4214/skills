@@ -4,7 +4,7 @@ description: Use when asked to add or change code to deliver a feature, satisfy 
 ---
 
 Implement the authorized behavior from the original source and available plan context; a persisted plan is not required.
-Standalone, do not start `grimoire-loop`; it requires explicit user invocation.
+Standalone, do not automatically escalate into `grimoire-loop`; keep routine coding direct unless coordinated workflow execution is requested.
 
 Under orchestration, the caller's execution contract takes precedence over this skill's standalone defaults.
 

@@ -1,7 +1,6 @@
 ---
 name: grimoire-refactor
-description: Use when explicitly invoked to coordinate a subsystem or repository refactor with structural improvements, simplification, and integrated acceptance. Not for a standalone local cleanup or a behavior-changing feature.
-disable-model-invocation: true
+description: Use to coordinate a subsystem or repository refactor with structural improvements, simplification, and integrated acceptance. Not for a standalone local cleanup or a behavior-changing feature.
 ---
 
 Own cross-stage coordination and final acceptance; `grimoire-map` owns navigation/source evidence, `grimoire-improve`/`grimoire-simplify` own findings, and check executors own verification results. Reference owner records via [coordination contract v1](../grimoire-map/references/coordination-contract.md) instead of duplicating ledgers. Load specialists when used; never nest `grimoire-loop`. Disclose unavailable skills and use equivalent steps only if permitted; never claim an unavailable skill ran.

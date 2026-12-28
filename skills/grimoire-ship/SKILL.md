@@ -1,7 +1,6 @@
 ---
 name: grimoire-ship
-description: Use when explicitly invoked to prepare existing working-tree or branch changes for commit, PR, or merge with diff-scoped cleanup, test verification, joint QA, knowledge drift check, and an evidence-backed summary. Not for implementing new work from scratch (use grimoire-loop) or read-only review alone (use grimoire-review).
-disable-model-invocation: true
+description: Use to prepare existing working-tree or branch changes for commit, PR, or merge with diff-scoped cleanup, test verification, joint QA, knowledge drift check, and an evidence-backed summary. Not for implementing new work from scratch (use grimoire-loop) or read-only review alone (use grimoire-review).
 ---
 
 Coordinate pre-merge and pre-PR readiness for existing changes through `grimoire-simplify`, `grimoire-test`, `grimoire-review`, `grimoire-check`, authorized `grimoire-implement` (for blocker fixes), authorized `grimoire-record`, and optional `commit`. Own change-set scoping, diff-only cleanup discipline, evidence freshness, and ship-readiness status while specialists own their methods; never nest `grimoire-loop` or introduce a parallel evidence ledger.

@@ -1,7 +1,6 @@
 ---
 name: grimoire-slice
 description: Use when asked to break clear requirements or an existing spec into independently verifiable tickets, identify blocking dependencies, or sequence a ticket set for execution or handoff. Not for an implementation plan within one task.
-disable-model-invocation: false
 ---
 
 Write local ephemeral ticket sets in `.grimoire/ticket/NNNN-title/` primarily for multi-step execution and handoff; do not implement code or invent requirements. Tickets are execution scaffolding, not a permanent repository log: once execution completes and durable behavior is captured in code, tests, or living specs, local ticket folders can be removed directly without requiring `grimoire-tidy`.

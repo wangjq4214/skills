@@ -1,7 +1,6 @@
 ---
 name: grimoire-spec
 description: Use when asked to write or update a living requirements spec defining outcomes, constraints, integration contracts, and observable acceptance criteria from a conversation or repository context. Not for implementation steps or ticket decomposition.
-disable-model-invocation: false
 ---
 
 Write living capability or domain contracts in `.grimoire/spec/`, not production code. Preserve every independent outcome; scale detail to risk. A spec retains value after implementation while it documents the current required behavior, constraints, or acceptance of a capability. Small tasks may proceed from clear conversation requirements without a spec; do not make one a universal prerequisite.

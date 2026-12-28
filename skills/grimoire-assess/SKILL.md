@@ -1,7 +1,6 @@
 ---
 name: grimoire-assess
-description: Use when explicitly invoked before editing code to evaluate a high-risk change, contract or schema update, dependency upgrade, or technical proposal—tracing blast radius, hidden couplings, compatibility and rollback risks, and a go/no-go decision. Not for clarifying product requirements (use grimoire-refine), reviewing an existing diff (use grimoire-review), or implementing changes (use grimoire-loop).
-disable-model-invocation: true
+description: Use before editing code to evaluate a high-risk change, contract or schema update, dependency upgrade, or technical proposal—tracing blast radius, hidden couplings, compatibility and rollback risks, and a go/no-go decision. Not for clarifying product requirements (use grimoire-refine), reviewing an existing diff (use grimoire-review), or implementing changes (use grimoire-loop).
 ---
 
 Coordinate read-only pre-change impact and risk assessment through `grimoire-clarify`, `grimoire-map`, `grimoire-improve`, `grimoire-review`, and optionally authorized `grimoire-record`. Own assessment scoping, read-only enforcement, blast-radius synthesis, and the go/no-go recommendation while specialists own their methods; never nest `grimoire-loop` or `grimoire-refactor`, and never introduce a parallel evidence ledger.

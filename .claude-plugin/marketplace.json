@@ -10,6 +10,7 @@
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/grimoire-help",
         "./skills/grimoire-init",
         "./skills/grimoire-onboard",
         "./skills/grimoire-tidy",

@@ -1,7 +1,6 @@
 ---
 name: grimoire-hotfix
-description: Use when explicitly invoked to coordinate an urgent bug fix, production incident patch, or regression hotfix with minimal blast radius, regression coverage, and original-symptom verification. Not for diagnosis-only triage (use grimoire-debug) or routine feature delivery (use grimoire-loop).
-disable-model-invocation: true
+description: Use to coordinate an urgent bug fix, production incident patch, or regression hotfix with minimal blast radius, regression coverage, and original-symptom verification. Not for diagnosis-only triage (use grimoire-debug) or routine feature delivery (use grimoire-loop).
 ---
 
 Coordinate urgent failure fixes through `grimoire-debug`, `grimoire-map`, `grimoire-implement`, `grimoire-test`, `grimoire-review`, `grimoire-check`, and authorized `grimoire-record`. Own sequencing, minimal-diff discipline, blast-radius gating, and resolution status while specialists own their methods; never nest `grimoire-loop` or introduce a parallel evidence ledger.

@@ -32,7 +32,7 @@
 
 | 套件 | 数量 | 定位 |
 | --- | :---: | --- |
-| 🔮 **Grimoire** | 22 | 端到端软件工程工作流：需求澄清、规格与拆分、规划、调试、实现、QA 与全仓重构 |
+| 🔮 **Grimoire** | 23 | 端到端软件工程工作流：需求澄清、规格与拆分、规划、调试、实现、QA 与全仓重构 |
 | 📄 **Paper** | 4 | 英文学术论文全流程：研究问题与实验设计、正文撰写与 LaTeX 核验、顶会图表制作、PC 视角审稿与 Rebuttal |
 | 🧰 **Common** | 3 | 日常独立工具：Conventional Commit 提交规范、Agent 会话复盘与技能锻造/审查 |
 
@@ -105,6 +105,7 @@ pnpx skills@latest add wangjq4214/skills --skill commit retro skill-forge
 健康审计       grimoire-tidy    → 定期审计过时 ADR、adr/INDEX.md 同步、CONTEXT 冗余与历史遗留文档
 ```
 
+- [grimoire-help](./skills/grimoire-help/SKILL.md) 将用户的自然语言需求路由到最匹配的 Grimoire 编排器（或列出可用工作流），自身不执行任何业务工作。
 - [grimoire-onboard](./skills/grimoire-onboard/SKILL.md) 面向陌生仓库或遗留模块建立源码实证导览（入口、数据流、验证命令、耦合暗坑与文档漂移），并按需沉淀 `.grimoire/` 基线。
 - [grimoire-assess](./skills/grimoire-assess/SKILL.md) 在改代码前以只读方式评估高风险变更：串联爆炸半径、结构与兼容性/回滚风险，并给出可执行性结论。
 - [grimoire-refine](./skills/grimoire-refine/SKILL.md) 协调需求讨论（`clarify`），默认将候选术语与决策带入 handoff 留待实现后蒸馏（仅在明确要求时当场 `record`），按需交接领域活 `spec` / 本地 `slice`。
@@ -149,25 +150,26 @@ paper-research  →  paper-write  +  paper-figure  →  paper-review
 
 | 技能 | 调用方式 | 阶段 | 描述 |
 | --- | :---: | --- | --- |
-| 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `👤 用户调用` | 初始化 | 按需初始化 `.grimoire/` 长期知识库（`CONTEXT`、`adr/`、`spec/`）与 Agent 注册 |
-| 🧭 **[grimoire-onboard](./skills/grimoire-onboard/SKILL.md)** | `👤 用户调用` | 初始化 | 陌生仓库或模块只读摸底：入口、流向、验证命令、暗坑扫描与可选基线沉淀 |
-| 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `👤 用户调用` | 维护 | 定期审计已入 Git 的过时 ADR、`adr/INDEX.md`、`CONTEXT` 与历史遗留文档 |
-| 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `👤 用户调用` | 需求设计 | 协调澄清、候选知识交接、领域活规格、本地临时工单与执行交接 |
-| 🧭 **[grimoire-assess](./skills/grimoire-assess/SKILL.md)** | `👤 用户调用` | 需求设计 | 改前只读高风险变更评估：爆炸半径、结构与回滚风险预审及决策建议 |
+| 🧭 **[grimoire-help](./skills/grimoire-help/SKILL.md)** | `🤖 自动调用` | 路由 | 将自然语言请求路由到匹配的 Grimoire 编排器（或列出可用工作流） |
+| 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `🤖 自动调用` | 初始化 | 按需初始化 `.grimoire/` 长期知识库（`CONTEXT`、`adr/`、`spec/`）与 Agent 注册 |
+| 🧭 **[grimoire-onboard](./skills/grimoire-onboard/SKILL.md)** | `🤖 自动调用` | 初始化 | 陌生仓库或模块只读摸底：入口、流向、验证命令、暗坑扫描与可选基线沉淀 |
+| 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `🤖 自动调用` | 维护 | 定期审计已入 Git 的过时 ADR、`adr/INDEX.md`、`CONTEXT` 与历史遗留文档 |
+| 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `🤖 自动调用` | 需求设计 | 协调澄清、候选知识交接、领域活规格、本地临时工单与执行交接 |
+| 🧭 **[grimoire-assess](./skills/grimoire-assess/SKILL.md)** | `🤖 自动调用` | 需求设计 | 改前只读高风险变更评估：爆炸半径、结构与回滚风险预审及决策建议 |
 | 🔍 **[grimoire-clarify](./skills/grimoire-clarify/SKILL.md)** | `🤖 自动调用` | 需求设计 | 只解决会阻塞行动的关键歧义 |
 | 🧠 **[grimoire-record](./skills/grimoire-record/SKILL.md)** | `🤖 自动调用` | 需求设计 | 维护项目术语表、非显式约束、带代码锚点的 ADR 与 `adr/INDEX.md` |
 | 📝 **[grimoire-spec](./skills/grimoire-spec/SKILL.md)** | `🤖 自动调用` | 需求设计 | 维护按能力/领域组织的活规格与可验证验收标准 |
 | ✂️ **[grimoire-slice](./skills/grimoire-slice/SKILL.md)** | `🤖 自动调用` | 需求设计 | 将需求拆分为本地临时性的价值或使能工单 |
 | 🗺️ **[grimoire-plan](./skills/grimoire-plan/SKILL.md)** | `🤖 自动调用` | 交付实现 | 按需生成可修订实现计划，支持单独或在 loop 内使用 |
-| 🔄 **[grimoire-loop](./skills/grimoire-loop/SKILL.md)** | `👤 用户调用` | 交付实现 | 编排实现、按风险缩放的 QA，以及交付后的知识漂移检查 |
-| 🚑 **[grimoire-hotfix](./skills/grimoire-hotfix/SKILL.md)** | `👤 用户调用` | 交付实现 | 编排紧急故障最小修复、影响面预检、回归测试与原症状复核 |
-| 🚢 **[grimoire-ship](./skills/grimoire-ship/SKILL.md)** | `👤 用户调用` | 交付实现 | 面向存量改动执行 diff 级精简、测试与联合 QA，并生成实证交付摘要 |
+| 🔄 **[grimoire-loop](./skills/grimoire-loop/SKILL.md)** | `🤖 自动调用` | 交付实现 | 编排实现、按风险缩放的 QA，以及交付后的知识漂移检查 |
+| 🚑 **[grimoire-hotfix](./skills/grimoire-hotfix/SKILL.md)** | `🤖 自动调用` | 交付实现 | 编排紧急故障最小修复、影响面预检、回归测试与原症状复核 |
+| 🚢 **[grimoire-ship](./skills/grimoire-ship/SKILL.md)** | `🤖 自动调用` | 交付实现 | 面向存量改动执行 diff 级精简、测试与联合 QA，并生成实证交付摘要 |
 | 🐛 **[grimoire-debug](./skills/grimoire-debug/SKILL.md)** | `🤖 自动调用` | 交付实现 | 自适应诊断深度，以复现和因果证据定位故障 |
 | ⚙️ **[grimoire-implement](./skills/grimoire-implement/SKILL.md)** | `🤖 自动调用` | 交付实现 | 根据明确的计划、工单、规格或对话实现代码 |
 | 🧪 **[grimoire-test](./skills/grimoire-test/SKILL.md)** | `🤖 自动调用` | 质量保障 | 选择合适结构与边界编写适量测试 |
 | 📋 **[grimoire-review](./skills/grimoire-review/SKILL.md)** | `🤖 自动调用` | 质量保障 | 基于证据、严重度与置信度审查代码风险与缺陷 |
 | ✅ **[grimoire-check](./skills/grimoire-check/SKILL.md)** | `🤖 自动调用` | 质量保障 | 对照原始意图、验收标准与产物核验实际行为 |
-| 🧩 **[grimoire-refactor](./skills/grimoire-refactor/SKILL.md)** | `👤 用户调用` | 架构重构 | 按依赖分批编排大规模重构，并在集成后统一验收 |
+| 🧩 **[grimoire-refactor](./skills/grimoire-refactor/SKILL.md)** | `🤖 自动调用` | 架构重构 | 按依赖分批编排大规模重构，并在集成后统一验收 |
 | 🧭 **[grimoire-map](./skills/grimoire-map/SKILL.md)** | `🤖 自动调用` | 架构重构 | 持久化证据支撑的代码库地图，并按源码变更增量刷新 |
 | 🏗️ **[grimoire-improve](./skills/grimoire-improve/SKILL.md)** | `🤖 自动调用` | 架构重构 | 审查整体结构，实施已授权的职责边界与依赖改进 |
 | 🧹 **[grimoire-simplify](./skills/grimoire-simplify/SKILL.md)** | `🤖 自动调用` | 架构重构 | 保持行为不变，从单函数到全仓简化代码 |

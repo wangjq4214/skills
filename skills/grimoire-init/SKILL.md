@@ -1,7 +1,6 @@
 ---
 name: grimoire-init
-description: Use when explicitly invoked to initialize the .grimoire knowledge store, register it with coding agents, or repair missing setup items. Not required merely to create a spec, ticket, or plan.
-disable-model-invocation: true
+description: Use to initialize the .grimoire knowledge store, register it with coding agents, or repair missing setup items. Not required merely to create a spec, ticket, or plan.
 ---
 
 Initialize by adding missing items, not by normalizing existing knowledge; the Git allowlist configuration may be updated with approval. Preserve existing `.grimoire` contents, including domain indexes and extra directories; rewriting, migration, and cleanup are outside this skill's scope.

@@ -1,10 +1,9 @@
 ---
 name: grimoire-loop
-description: Use when explicitly invoked to coordinate implementation and quality checks, including custom stage order, omitted stages, or human checkpoints. Not for a plain request to write code.
-disable-model-invocation: true
+description: Use to coordinate implementation and quality checks, including custom stage order, omitted stages, or human checkpoints. Not for a plain request to write code.
 ---
 
-Coordinate selected work; specialists own their methods. Run only on explicit user invocation, not automatically from a specialist or plain coding request.
+Coordinate selected work; specialists own their methods. Run when coordinated implementation/QA is requested or routed via grimoire-help, not automatically escalated from a specialist or a plain coding request.
 
 ## 1. Path & contract
 

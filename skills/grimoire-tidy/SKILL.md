@@ -1,7 +1,6 @@
 ---
 name: grimoire-tidy
-description: Use when explicitly invoked for a periodic health audit or cleanup of Git-tracked .grimoire knowledge, or to retire obsolete tracked specs and tickets. Not for source-code cleanup or deleting local untracked workspaces.
-disable-model-invocation: true
+description: Use for a periodic health audit or cleanup of Git-tracked .grimoire knowledge, or to retire obsolete tracked specs and tickets. Not for source-code cleanup or deleting local untracked workspaces.
 ---
 
 Keep Git-tracked `.grimoire/` compact and current, not a permanent task log. Specs are requirements contracts with continuing value (prefer living capability specs updated in place); local untracked `ticket/` and `plans/` workspaces stay outside Git by default and are excluded from `grimoire-tidy`. Retire completed redundant tracked documents or stale knowledge when the gates below pass; do not delete useful specs merely because implementation is complete.

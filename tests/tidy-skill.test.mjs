@@ -10,12 +10,12 @@ const path = 'skills/grimoire-tidy/SKILL.md';
 const source = read(path);
 
 // Static authoring checks, not proof of an agent's runtime deletion decisions.
-test('static: tidy is explicitly user-invoked and discoverable', () => {
+test('static: tidy supports auto-invocation and is discoverable', () => {
   const metadata = source.match(/^---\n([\s\S]*?)\n---/);
   assert.ok(metadata);
   assert.match(metadata[1], /^name: grimoire-tidy$/m);
   assert.match(metadata[1], /^description: .+/m);
-  assert.match(metadata[1], /^disable-model-invocation: true$/m);
+  assert.doesNotMatch(metadata[1], /^disable-model-invocation:/m);
   const entries = JSON.parse(read('skills.sh.json')).groupings.flatMap(group => group.skills);
   assert.equal(entries.filter(name => name === 'grimoire-tidy').length, 1);
   for (const doc of ['README.md', 'README_zh.md']) assert.ok(read(doc).includes(`./${path}`));

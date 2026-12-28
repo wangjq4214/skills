@@ -20,10 +20,11 @@ This project maintains shared knowledge at `.grimoire/`:
 
 Consult `adr/INDEX.md` and relevant grimoire files before making design decisions that affect project concepts, architecture, or requirements.
 
-Explicit workflows (user-invoked only; do not auto-start):
+Workflow orchestrators (invoke directly or route via `grimoire-help`; do not auto-escalate on routine edits):
 
-| Need | User-invoked workflow |
+| Need | Workflow |
 | --- | --- |
+| Unsure which workflow to pick (natural-language routing) | `grimoire-help` |
 | Onboarding to an unfamiliar repo or legacy subsystem | `grimoire-onboard` |
 | Fuzzy requirements, spec, or tickets | `grimoire-refine` |
 | High-risk change impact, blast radius, or go/no-go review | `grimoire-assess` |

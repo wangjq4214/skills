@@ -25,8 +25,7 @@ test('skill names and invocation modes remain explicit', () => {
     assert.ok(metadata, `${name}: frontmatter missing`);
     assert.match(metadata[1], new RegExp(`^name: grimoire-${name}$`, 'm'));
     assert.match(metadata[1], /^description: .+/m);
-    const userInvoked = ['refactor', 'loop'].includes(name);
-    assert.equal(/^disable-model-invocation: true$/m.test(metadata[1]), userInvoked, name);
+    assert.doesNotMatch(metadata[1], /^disable-model-invocation:/m, name);
   }
 });
 
