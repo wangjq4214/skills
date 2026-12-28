@@ -24,6 +24,7 @@ Explicit workflows (user-invoked only; do not auto-start):
 
 | Need | User-invoked workflow |
 | --- | --- |
+| Onboarding to an unfamiliar repo or legacy subsystem | `grimoire-onboard` |
 | Fuzzy requirements, spec, or tickets | `grimoire-refine` |
 | High-risk change impact, blast radius, or go/no-go review | `grimoire-assess` |
 | Coordinated implementation, QA gates, or checkpoints | `grimoire-loop` |

@@ -11,6 +11,7 @@
       "strict": false,
       "skills": [
         "./skills/grimoire-init",
+        "./skills/grimoire-onboard",
         "./skills/grimoire-tidy",
         "./skills/grimoire-clarify",
         "./skills/grimoire-record",

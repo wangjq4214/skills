@@ -32,7 +32,7 @@ Unlike flat prompt libraries that leave the model guessing when and how to apply
 
 | Suite | Skills | Focus |
 | --- | :---: | --- |
-| 🔮 **Grimoire** | 21 | End-to-end software engineering: refinement, specs, slicing, planning, debugging, implementation, QA, and repo-scale refactoring |
+| 🔮 **Grimoire** | 22 | End-to-end software engineering: refinement, specs, slicing, planning, debugging, implementation, QA, and repo-scale refactoring |
 | 📄 **Paper** | 4 | English academic paper lifecycle: research framing, manuscript drafting & LaTeX verification, conference figures/tables, and PC-style review & rebuttal |
 | 🧰 **Common** | 3 | Standalone daily utilities: Conventional Commits, agent retrospectives, and skill authoring/auditing |
 
@@ -86,6 +86,8 @@ Use paper-review to critique our introduction as a conference PC reviewer.
 Choose the smallest path that fits the risk:
 
 ```text
+Onboarding     grimoire-onboard → map (flows & commands) → improve (read-only hazards) → optional init / record
+
 Pre-change     grimoire-assess  → clarify → map (blast radius) → improve + review (read-only) → go/no-go
 
 Discussion     grimoire-refine  →  clarify (+ candidate glossary/ADR in handoff)
@@ -103,6 +105,7 @@ Ship           grimoire-ship    → diff-scoped simplify → test → review + c
 Health audit   grimoire-tidy    → periodic audit of stale ADRs, adr/INDEX.md, CONTEXT, and legacy docs
 ```
 
+- [grimoire-onboard](./skills/grimoire-onboard/SKILL.md) builds a source-backed mental model of an unfamiliar repo or subsystem (flows, commands, hazards, doc drift) with optional `.grimoire/` baseline capture.
 - [grimoire-assess](./skills/grimoire-assess/SKILL.md) evaluates high-risk changes before edits via read-only blast-radius tracing, structural/compatibility review, and a go/no-go recommendation.
 - [grimoire-refine](./skills/grimoire-refine/SKILL.md) coordinates requirements discussion (`clarify`), passes candidate glossary/ADR items in the handoff (recording immediately only when explicitly requested), and optionally hands off to living `spec` / local `slice`.
 - [grimoire-loop](./skills/grimoire-loop/SKILL.md) accepts conversation, specs, tickets, or existing plans, creating a local plan in `.grimoire/plans/` only when sequencing, recovery, or explicit request justifies it, and ends with a lightweight knowledge drift check.
@@ -147,6 +150,7 @@ Invocation modes:
 | Skill | Mode | Area | Description |
 | --- | :---: | --- | --- |
 | 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `👤 User` | Setup | Bootstrap `.grimoire/` durable knowledge store (`CONTEXT`, `adr/`, `spec/`) and agent registration |
+| 🧭 **[grimoire-onboard](./skills/grimoire-onboard/SKILL.md)** | `👤 User` | Setup | Read-only repo/subsystem onboarding: entry points, flows, commands, hazards, and optional `.grimoire/` baseline |
 | 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `👤 User` | Maintenance | Periodic health audit of Git-tracked ADRs, `adr/INDEX.md`, `CONTEXT`, and legacy docs |
 | 🗣️ **[grimoire-refine](./skills/grimoire-refine/SKILL.md)** | `👤 User` | Design | Coordinate clarification, candidate knowledge handoff, living specs, local tickets, and loop handoff |
 | 🧭 **[grimoire-assess](./skills/grimoire-assess/SKILL.md)** | `👤 User` | Design | Read-only pre-change impact assessment, blast-radius trace, rollback risk, and go/no-go verdict |

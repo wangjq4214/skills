@@ -5,6 +5,7 @@
       "title": "Grimoire",
       "skills": [
         "grimoire-init",
+        "grimoire-onboard",
         "grimoire-tidy",
         "grimoire-clarify",
         "grimoire-record",
