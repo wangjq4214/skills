@@ -21,6 +21,7 @@
         "grimoire-refactor",
         "grimoire-loop",
         "grimoire-hotfix",
+        "grimoire-optimize",
         "grimoire-ship",
         "grimoire-debug",
         "grimoire-implement",

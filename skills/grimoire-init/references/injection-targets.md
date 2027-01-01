@@ -30,6 +30,7 @@ Workflow orchestrators (invoke directly or route via `grimoire-help`; do not aut
 | High-risk change impact, blast radius, or go/no-go review | `grimoire-assess` |
 | Coordinated implementation, QA gates, or checkpoints | `grimoire-loop` |
 | Urgent bug fix, regression, or incident patch | `grimoire-hotfix` |
+| Metric-driven performance optimization (latency, memory, throughput) | `grimoire-optimize` |
 | Pre-commit/PR self-check, diff cleanup, and handoff summary | `grimoire-ship` |
 | Subsystem or repo-wide structural refactor | `grimoire-refactor` |
 | Periodic cleanup of stale tracked `.grimoire/` docs | `grimoire-tidy` |

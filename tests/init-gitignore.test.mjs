@@ -48,7 +48,7 @@ test('init registration block includes workflow routing table covering help, tid
   assert.ok(block, 'canonical registration block missing');
   assert.match(block[1], /Workflow orchestrators \(invoke directly or route via `grimoire-help`; do not auto-escalate on routine edits\)/);
   assert.match(block[1], /\| Need \| Workflow \|/);
-  for (const skill of ['grimoire-help', 'grimoire-onboard', 'grimoire-refine', 'grimoire-assess', 'grimoire-loop', 'grimoire-hotfix', 'grimoire-ship', 'grimoire-refactor', 'grimoire-tidy']) {
+  for (const skill of ['grimoire-help', 'grimoire-onboard', 'grimoire-refine', 'grimoire-assess', 'grimoire-loop', 'grimoire-hotfix', 'grimoire-optimize', 'grimoire-ship', 'grimoire-refactor', 'grimoire-tidy']) {
     assert.ok(block[1].includes(`\`${skill}\``), skill);
   }
   assert.match(block[1], /Plain request \(no orchestrator\)/);

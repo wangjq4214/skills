@@ -21,6 +21,7 @@ Route a user's natural-language request to one existing Grimoire orchestrator an
 | Fuzzy requirements, living spec, or local ticket slicing | [grimoire-refine](../grimoire-refine/SKILL.md) | Requirements handoff/artifacts only |
 | Coordinated implementation, QA gates, or checkpoints | [grimoire-loop](../grimoire-loop/SKILL.md) | Feature delivery and stage control |
 | Urgent bug, production incident, or regression patch | [grimoire-hotfix](../grimoire-hotfix/SKILL.md) | Causal diagnosis, minimal fix, re-check |
+| Metric-driven performance optimization (latency, memory, throughput) | [grimoire-optimize](../grimoire-optimize/SKILL.md) | Baseline, profiling, keep/revert |
 | Prepare existing diff/branch for commit or PR | [grimoire-ship](../grimoire-ship/SKILL.md) | Diff cleanup, tests, joint QA, summary |
 | Subsystem or repo-wide structural refactoring | [grimoire-refactor](../grimoire-refactor/SKILL.md) | Behavior-preserving waves & acceptance |
 | Bootstrap `.grimoire/` store and agent registration | [grimoire-init](../grimoire-init/SKILL.md) | Propose-and-approve setup only |
@@ -30,6 +31,6 @@ Route a user's natural-language request to one existing Grimoire orchestrator an
 
 1. **Menu only:** If the user gave no task or asked what workflows exist, display the table above and stop.
 2. **Match intent:** Classify against the roster above (never route directly to auto specialists).
-   - **Ambiguous or multi-workflow request** (overlaps `onboard`/`assess`/`refactor`, `loop`/`hotfix`, `ship`/`refactor`, or asks to chain workflows): list the 2–3 matching candidates with one-line distinctions and ask the user to pick one starting workflow; stop.
+   - **Ambiguous or multi-workflow request** (overlaps `onboard`/`assess`/`refactor`, `loop`/`hotfix`, `optimize`/`hotfix`, `optimize`/`refactor`, `ship`/`refactor`, or asks to chain workflows): list the 2–3 matching candidates with one-line distinctions and ask the user to pick one starting workflow; stop.
    - **No orchestrator needed** (trivial edit or standalone narrow task): state that a plain request works without an orchestrator—or ask if they want `grimoire-loop`—and stop without doing the work.
 3. **Load and hand off (single match):** State the target in one line, load its full `SKILL.md` (via the host's skill loader if available, else read its sibling path above—never guess paths), and transfer control to it as the sole active skill with the original prompt and constraints intact.

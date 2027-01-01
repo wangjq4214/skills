@@ -32,7 +32,7 @@
 
 | 套件 | 数量 | 定位 |
 | --- | :---: | --- |
-| 🔮 **Grimoire** | 23 | 端到端软件工程工作流：需求澄清、规格与拆分、规划、调试、实现、QA 与全仓重构 |
+| 🔮 **Grimoire** | 24 | 端到端软件工程工作流：需求澄清、规格与拆分、规划、调试、实现、QA 与全仓重构 |
 | 📄 **Paper** | 4 | 英文学术论文全流程（面向计算机系统顶会优化）：研究问题与实验设计、正文撰写与 LaTeX 核验、双栏顶会图表制作、PC 视角审稿与 Rebuttal |
 | 🧰 **Common** | 3 | 日常独立工具：Conventional Commit 提交规范、Agent 会话复盘与技能锻造/审查 |
 
@@ -98,9 +98,11 @@ pnpx skills@latest add wangjq4214/skills --skill commit retro skill-forge
   ├─ 简单／可回滚    → implement → 定向验证 → 轻量漂移检查
   └─ 复杂／多步骤    → plan → implement → test → review + check → 评估 ↺ → 漂移检查 / 事后蒸馏
 
-故障热修       grimoire-hotfix  → debug → map（局部影响面）→ 最小实现与回归测试 → review + check → 漂移检查
+故障热修       grimoire-hotfix   → debug → map（局部影响面）→ 最小实现与回归测试 → review + check → 漂移检查
 
-交付收口       grimoire-ship    → diff 内精简 → test → review + check → 漂移检查 → 变更摘要 / commit
+性能优化       grimoire-optimize → 基线与剖析（按需 debug）→ 单变量实现与复测（保留/回滚）→ review + check → 漂移检查
+
+交付收口       grimoire-ship     → diff 内精简 → test → review + check → 漂移检查 → 变更摘要 / commit
 
 健康审计       grimoire-tidy    → 定期审计过时 ADR、adr/INDEX.md 同步、CONTEXT 冗余与历史遗留文档
 ```
@@ -111,6 +113,7 @@ pnpx skills@latest add wangjq4214/skills --skill commit retro skill-forge
 - [grimoire-refine](./skills/grimoire-refine/SKILL.md) 协调需求讨论（`clarify`），默认将候选术语与决策带入 handoff 留待实现后蒸馏（仅在明确要求时当场 `record`），按需交接领域活 `spec` / 本地 `slice`。
 - [grimoire-loop](./skills/grimoire-loop/SKILL.md) 可直接接收对话、规格、工单或已有计划，仅在排序、恢复、协作或用户要求时在本地 `.grimoire/plans/` 落盘计划，并在收尾执行轻量知识漂移检查。
 - [grimoire-hotfix](./skills/grimoire-hotfix/SKILL.md) 编排紧急故障与回归修复：先取因果证据再改代码，只读排查局部爆炸半径，保持最小可回滚补丁并复测原触发症状。
+- [grimoire-optimize](./skills/grimoire-optimize/SKILL.md) 编排实测指标驱动的性能优化：先建基线与热点剖析，单变量迭代并保留/回滚改动，守住次级指标与行为契约并完成联合 QA。
 - [grimoire-ship](./skills/grimoire-ship/SKILL.md) 面向存量工作区或分支改动执行交付前收口：仅在 diff 范围内去冗精简、补齐与运行测试、联合 QA、漂移提醒并输出实证摘要。
 - [grimoire-tidy](./skills/grimoire-tidy/SKILL.md) 用于定期审计已入 Git 的 `.grimoire/` 知识（失锚/过时 ADR、`adr/INDEX.md` 漂移、臃肿的 `CONTEXT.md` 及历史遗留文档），不碰默认忽略的本地临时 ticket/plan。
 - 范围明确的单项任务可直接调用专业技能（`grimoire-debug`、`grimoire-implement`、`grimoire-test`、`grimoire-review`、`grimoire-check`），无需经过编排器。
@@ -163,6 +166,7 @@ paper-research  →  paper-write  +  paper-figure  →  paper-review
 | 🗺️ **[grimoire-plan](./skills/grimoire-plan/SKILL.md)** | `🤖 自动调用` | 交付实现 | 按需生成可修订实现计划，支持单独或在 loop 内使用 |
 | 🔄 **[grimoire-loop](./skills/grimoire-loop/SKILL.md)** | `🤖 自动调用` | 交付实现 | 编排实现、按风险缩放的 QA，以及交付后的知识漂移检查 |
 | 🚑 **[grimoire-hotfix](./skills/grimoire-hotfix/SKILL.md)** | `🤖 自动调用` | 交付实现 | 编排紧急故障最小修复、影响面预检、回归测试与原症状复核 |
+| ⚡ **[grimoire-optimize](./skills/grimoire-optimize/SKILL.md)** | `🤖 自动调用` | 交付实现 | 基于基线剖析与单变量保留/回滚迭代优化延迟、吞吐、内存与启动性能 |
 | 🚢 **[grimoire-ship](./skills/grimoire-ship/SKILL.md)** | `🤖 自动调用` | 交付实现 | 面向存量改动执行 diff 级精简、测试与联合 QA，并生成实证交付摘要 |
 | 🐛 **[grimoire-debug](./skills/grimoire-debug/SKILL.md)** | `🤖 自动调用` | 交付实现 | 自适应诊断深度，以复现和因果证据定位故障 |
 | ⚙️ **[grimoire-implement](./skills/grimoire-implement/SKILL.md)** | `🤖 自动调用` | 交付实现 | 根据明确的计划、工单、规格或对话实现代码 |

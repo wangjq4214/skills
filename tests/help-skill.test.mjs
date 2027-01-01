@@ -16,7 +16,7 @@ test('static: help supports auto-invocation, is registered, and within byte budg
   assert.match(metadata[1], /^name: grimoire-help$/m);
   assert.match(metadata[1], /^description: .+/m);
   assert.doesNotMatch(metadata[1], /^disable-model-invocation:/m);
-  assert.ok(Buffer.byteLength(source, 'utf8') <= 3600, `grimoire-help SKILL.md bytes: ${Buffer.byteLength(source, 'utf8')}`);
+  assert.ok(Buffer.byteLength(source, 'utf8') <= 3800, `grimoire-help SKILL.md bytes: ${Buffer.byteLength(source, 'utf8')}`);
 
   const registryEntries = JSON.parse(read('skills.sh.json')).groupings.flatMap(group => group.skills);
   assert.equal(registryEntries.filter(name => name === 'grimoire-help').length, 1);
@@ -37,7 +37,7 @@ test('static: help local references resolve and target only orchestrators', () =
     targets.push(target);
   }
 
-  const orchestrators = ['onboard', 'assess', 'refine', 'loop', 'hotfix', 'ship', 'refactor', 'init', 'tidy'];
+  const orchestrators = ['onboard', 'assess', 'refine', 'loop', 'hotfix', 'optimize', 'ship', 'refactor', 'init', 'tidy'];
   for (const name of orchestrators) {
     assert.ok(targets.includes(`../grimoire-${name}/SKILL.md`), `missing orchestrator link grimoire-${name}`);
   }
