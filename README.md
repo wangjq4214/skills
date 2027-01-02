@@ -107,7 +107,7 @@ Ship           grimoire-ship    → diff-scoped simplify → test → review + c
 Health audit   grimoire-tidy    → periodic audit of stale ADRs, adr/INDEX.md, CONTEXT, and legacy docs
 ```
 
-- [grimoire-help](./skills/grimoire-help/SKILL.md) routes a natural-language request to the matching Grimoire workflow orchestrator (or lists available workflows) without performing task work itself.
+- [grimoire-help](./skills/grimoire-help/SKILL.md) inspects conversation and read-only workspace context to recommend or route to the matching Grimoire workflow orchestrator (or list available workflows) without performing task work itself.
 - [grimoire-onboard](./skills/grimoire-onboard/SKILL.md) builds a source-backed mental model of an unfamiliar repo or subsystem (flows, commands, hazards, doc drift) with optional `.grimoire/` baseline capture.
 - [grimoire-assess](./skills/grimoire-assess/SKILL.md) evaluates high-risk changes before edits via read-only blast-radius tracing, structural/compatibility review, and a go/no-go recommendation.
 - [grimoire-refine](./skills/grimoire-refine/SKILL.md) coordinates requirements discussion (`clarify`), passes candidate glossary/ADR items in the handoff (recording immediately only when explicitly requested), and optionally hands off to living `spec` / local `slice`.
@@ -153,7 +153,7 @@ Invocation modes:
 
 | Skill | Mode | Area | Description |
 | --- | :---: | --- | --- |
-| 🧭 **[grimoire-help](./skills/grimoire-help/SKILL.md)** | `🤖 Auto` | Routing | Route natural-language requests to the right Grimoire orchestrator (or list workflows) |
+| 🧭 **[grimoire-help](./skills/grimoire-help/SKILL.md)** | `🤖 Auto` | Routing | Inspect context to recommend or route to the right Grimoire orchestrator (or list workflows) |
 | 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `🤖 Auto` | Setup | Bootstrap `.grimoire/` durable knowledge store (`CONTEXT`, `adr/`, `spec/`) and agent registration |
 | 🧭 **[grimoire-onboard](./skills/grimoire-onboard/SKILL.md)** | `🤖 Auto` | Setup | Read-only repo/subsystem onboarding: entry points, flows, commands, hazards, and optional `.grimoire/` baseline |
 | 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `🤖 Auto` | Maintenance | Periodic health audit of Git-tracked ADRs, `adr/INDEX.md`, `CONTEXT`, and legacy docs |

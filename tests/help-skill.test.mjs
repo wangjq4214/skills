@@ -50,14 +50,19 @@ test('static: help local references resolve and target only orchestrators', () =
 
 test('static: help enforces router-only boundaries and graceful handoff', () => {
   assert.match(source, /## Hard boundaries/);
-  assert.match(source, /Router only:/);
+  assert.match(source, /Advisor and router only \(read-only\):/);
   assert.match(source, /Single handoff, no wrapper:/);
   assert.match(source, /Route to at most one orchestrator per invocation/);
   assert.match(source, /Never chain multiple orchestrators/);
   assert.match(source, /No permission expansion:/);
   assert.match(source, /Never improvise unavailable targets:/);
   assert.match(source, /Menu only:/);
-  assert.match(source, /Ambiguous or multi-workflow request/);
+  assert.match(source, /Gather context before deciding \(read-only\):/);
+  assert.match(source, /Do not rely on prompt wording alone/);
+  assert.match(source, /Git \/ working tree:/);
+  assert.match(source, /`\.grimoire\/` state:/);
+  assert.match(source, /cite the concrete signals observed/);
+  assert.match(source, /Advice requested or ambiguous \/ multi-workflow fit/);
   assert.match(source, /No orchestrator needed/);
   assert.match(source, /never route directly to auto specialists/i);
 });

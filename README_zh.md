@@ -107,7 +107,7 @@ pnpx skills@latest add wangjq4214/skills --skill commit retro skill-forge
 健康审计       grimoire-tidy    → 定期审计过时 ADR、adr/INDEX.md 同步、CONTEXT 冗余与历史遗留文档
 ```
 
-- [grimoire-help](./skills/grimoire-help/SKILL.md) 将用户的自然语言需求路由到最匹配的 Grimoire 编排器（或列出可用工作流），自身不执行任何业务工作。
+- [grimoire-help](./skills/grimoire-help/SKILL.md) 结合对话与只读工作区上下文，为用户推荐或路由最匹配的 Grimoire 编排器（或列出可用工作流），自身不执行任何业务工作。
 - [grimoire-onboard](./skills/grimoire-onboard/SKILL.md) 面向陌生仓库或遗留模块建立源码实证导览（入口、数据流、验证命令、耦合暗坑与文档漂移），并按需沉淀 `.grimoire/` 基线。
 - [grimoire-assess](./skills/grimoire-assess/SKILL.md) 在改代码前以只读方式评估高风险变更：串联爆炸半径、结构与兼容性/回滚风险，并给出可执行性结论。
 - [grimoire-refine](./skills/grimoire-refine/SKILL.md) 协调需求讨论（`clarify`），默认将候选术语与决策带入 handoff 留待实现后蒸馏（仅在明确要求时当场 `record`），按需交接领域活 `spec` / 本地 `slice`。
@@ -153,7 +153,7 @@ paper-research  →  paper-write  +  paper-figure  →  paper-review
 
 | 技能 | 调用方式 | 阶段 | 描述 |
 | --- | :---: | --- | --- |
-| 🧭 **[grimoire-help](./skills/grimoire-help/SKILL.md)** | `🤖 自动调用` | 路由 | 将自然语言请求路由到匹配的 Grimoire 编排器（或列出可用工作流） |
+| 🧭 **[grimoire-help](./skills/grimoire-help/SKILL.md)** | `🤖 自动调用` | 路由 | 结合上下文推荐或路由匹配的 Grimoire 编排器（或列出可用工作流） |
 | 📦 **[grimoire-init](./skills/grimoire-init/SKILL.md)** | `🤖 自动调用` | 初始化 | 按需初始化 `.grimoire/` 长期知识库（`CONTEXT`、`adr/`、`spec/`）与 Agent 注册 |
 | 🧭 **[grimoire-onboard](./skills/grimoire-onboard/SKILL.md)** | `🤖 自动调用` | 初始化 | 陌生仓库或模块只读摸底：入口、流向、验证命令、暗坑扫描与可选基线沉淀 |
 | 🧺 **[grimoire-tidy](./skills/grimoire-tidy/SKILL.md)** | `🤖 自动调用` | 维护 | 定期审计已入 Git 的过时 ADR、`adr/INDEX.md`、`CONTEXT` 与历史遗留文档 |
